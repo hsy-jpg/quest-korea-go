@@ -8,6 +8,8 @@ import Index from "./pages/Index";
 import Explore from "./pages/Explore";
 import Community from "./pages/Community";
 import Profile from "./pages/Profile";
+import QuestDetail from "./pages/QuestDetail";
+import QuestPlay from "./pages/QuestPlay";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +26,8 @@ const App = () => (
             <Route path="/explore" element={<Explore />} />
             <Route path="/community" element={<Community />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/quest/:id" element={<QuestDetail />} />
+            <Route path="/quest/:id/play" element={<QuestPlay />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </MobileLayout>
