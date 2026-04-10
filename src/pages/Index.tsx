@@ -1,56 +1,15 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Flame, Zap, Star, Clock, MapPin, ChevronRight, Gift, TrendingUp } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { quests, difficultyColor } from "@/data/quests";
 
-interface Quest {
-  id: number;
-  title: string;
-  subtitle: string;
-  xp: number;
-  emoji: string;
-  difficulty: "Easy" | "Medium" | "Hard";
-  time: string;
-  distance: string;
-  description: string;
-  steps: string[];
-}
-
-const todayQuest: Quest = {
-  id: 0,
-  title: "Street Food Safari in Myeongdong",
-  subtitle: "Taste 3 iconic Korean street snacks",
-  xp: 120,
-  emoji: "🍢",
-  difficulty: "Easy",
-  time: "45 min",
-  distance: "1.2 km",
-  description: "Dive into one of Seoul's most vibrant food streets! Try tteokbokki, hotteok, and egg bread from different vendors. Snap a photo of each to earn bonus XP.",
-  steps: [
-    "Head to Myeongdong Street Food Alley",
-    "Try tteokbokki from any vendor — snap a photo!",
-    "Find a hotteok stand and grab one",
-    "Finish with a Korean egg bread (gyeran-ppang)",
-    "Rate your favorite snack in the app",
-  ],
-};
-
-const trendingQuests: Quest[] = [
-  { id: 1, title: "Bukchon Hanok Walk", subtitle: "Stroll through traditional houses", xp: 100, emoji: "🏯", difficulty: "Easy", time: "1 hr", distance: "2.3 km", description: "Explore the charming alleyways of Bukchon Hanok Village.", steps: [] },
-  { id: 2, title: "K-Pop Dance Challenge", subtitle: "Learn a move at Hongdae", xp: 80, emoji: "💃", difficulty: "Medium", time: "30 min", distance: "0.5 km", description: "Join a random dance crew and learn the latest K-pop choreography.", steps: [] },
-  { id: 3, title: "Temple Stay Morning", subtitle: "Meditation at Jogyesa", xp: 150, emoji: "🧘", difficulty: "Hard", time: "2 hr", distance: "3.1 km", description: "Experience a peaceful morning meditation at Seoul's main Buddhist temple.", steps: [] },
-  { id: 4, title: "Ride the KTX", subtitle: "Take the bullet train", xp: 90, emoji: "🚄", difficulty: "Medium", time: "1.5 hr", distance: "15 km", description: "Experience Korea's high-speed rail and enjoy the views.", steps: [] },
-];
-
-const difficultyColor = (d: string) => {
-  if (d === "Easy") return "bg-success/15 text-success";
-  if (d === "Medium") return "bg-accent/20 text-accent-foreground";
-  return "bg-destructive/15 text-destructive";
-};
+const todayQuest = quests[0];
+const trendingQuests = quests.slice(1);
 
 const Index = () => {
-  const [selectedQuest, setSelectedQuest] = useState<Quest | null>(null);
+  const navigate = useNavigate();
   const [dailyRewardClaimed, setDailyRewardClaimed] = useState(false);
 
   return (
@@ -82,14 +41,14 @@ const Index = () => {
         <Progress value={64} className="mt-2 h-3 rounded-full bg-muted [&>div]:bg-primary [&>div]:rounded-full" />
       </div>
 
-      {/* Today's Quest — Prominent Card */}
+      {/* Today's Quest */}
       <div>
         <div className="flex items-center gap-2 mb-3">
           <Star size={18} className="text-accent" />
           <h2 className="text-lg font-bold">Today's Quest</h2>
         </div>
         <button
-          onClick={() => setSelectedQuest(todayQuest)}
+          onClick={() => navigate(`/quest/${todayQuest.id}`)}
           className="w-full text-left rounded-2xl bg-gradient-to-br from-primary/10 via-card to-secondary/10 p-5 border border-primary/20 shadow-md transition-transform active:scale-[0.98]"
         >
           <div className="flex items-start gap-4">
@@ -116,9 +75,9 @@ const Index = () => {
               <span className="text-sm font-extrabold">{todayQuest.xp} XP</span>
             </div>
           </div>
-          <Button className="w-full mt-4 rounded-xl font-bold h-11 text-sm" size="lg">
+          <div className="mt-4 rounded-xl bg-primary text-primary-foreground text-center py-3 font-bold text-sm">
             Start Quest
-          </Button>
+          </div>
         </button>
       </div>
 
@@ -164,7 +123,7 @@ const Index = () => {
           {trendingQuests.map((q) => (
             <button
               key={q.id}
-              onClick={() => setSelectedQuest(q)}
+              onClick={() => navigate(`/quest/${q.id}`)}
               className="min-w-[160px] max-w-[160px] rounded-2xl bg-card p-4 border border-border shadow-sm text-left transition-transform active:scale-[0.97] shrink-0"
             >
               <div className="text-3xl mb-2">{q.emoji}</div>
@@ -182,63 +141,6 @@ const Index = () => {
           ))}
         </div>
       </div>
-
-      {/* Quest Detail Modal (Slide-up) */}
-      <Dialog open={!!selectedQuest} onOpenChange={(open) => !open && setSelectedQuest(null)}>
-        <DialogContent className="sm:max-w-md rounded-t-3xl sm:rounded-2xl p-0 gap-0">
-          {selectedQuest && (
-            <>
-              {/* Hero area */}
-              <div className="bg-gradient-to-br from-primary/10 to-secondary/10 p-6 pb-4 rounded-t-3xl sm:rounded-t-2xl">
-                <div className="text-5xl mb-3">{selectedQuest.emoji}</div>
-                <DialogHeader>
-                  <DialogTitle className="text-xl font-extrabold">{selectedQuest.title}</DialogTitle>
-                  <DialogDescription className="text-sm mt-1">{selectedQuest.subtitle}</DialogDescription>
-                </DialogHeader>
-                <div className="flex items-center gap-3 mt-3 flex-wrap">
-                  <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${difficultyColor(selectedQuest.difficulty)}`}>
-                    {selectedQuest.difficulty}
-                  </span>
-                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <Clock size={13} /> {selectedQuest.time}
-                  </span>
-                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <MapPin size={13} /> {selectedQuest.distance}
-                  </span>
-                  <span className="flex items-center gap-0.5 text-xp text-xs font-bold ml-auto">
-                    <Zap size={14} /> {selectedQuest.xp} XP
-                  </span>
-                </div>
-              </div>
-
-              {/* Body */}
-              <div className="p-6 pt-4 space-y-4">
-                <p className="text-sm text-muted-foreground leading-relaxed">{selectedQuest.description}</p>
-
-                {selectedQuest.steps.length > 0 && (
-                  <div>
-                    <h3 className="font-bold text-sm mb-2">Steps</h3>
-                    <ol className="space-y-2">
-                      {selectedQuest.steps.map((step, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold shrink-0 mt-0.5">
-                            {i + 1}
-                          </span>
-                          <span className="text-muted-foreground">{step}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                )}
-
-                <Button className="w-full rounded-xl font-bold h-12 text-base" size="lg">
-                  Start Quest 🚀
-                </Button>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 };
