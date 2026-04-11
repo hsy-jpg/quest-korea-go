@@ -10,6 +10,8 @@ import Community from "./pages/Community";
 import Profile from "./pages/Profile";
 import QuestDetail from "./pages/QuestDetail";
 import QuestPlay from "./pages/QuestPlay";
+import PhotoVerify from "./pages/PhotoVerify";
+import QuestReview from "./pages/QuestReview";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +30,8 @@ const App = () => (
             <Route path="/profile" element={<Profile />} />
             <Route path="/quest/:id" element={<QuestDetail />} />
             <Route path="/quest/:id/play" element={<QuestPlay />} />
+            <Route path="/quest/:id/verify" element={<PhotoVerify />} />
+            <Route path="/quest/:id/review" element={<QuestReview />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </MobileLayout>

@@ -1,3 +1,9 @@
+import questPojangmacha from "@/assets/quest-pojangmacha.jpg";
+import questRamen from "@/assets/quest-ramen.jpg";
+import questDongmyo from "@/assets/quest-dongmyo.jpg";
+import questNoraebang from "@/assets/quest-noraebang.jpg";
+import questInwangsan from "@/assets/quest-inwangsan.jpg";
+
 export interface QuestStep {
   id: number;
   title: string;
@@ -12,6 +18,7 @@ export interface Quest {
   subtitle: string;
   xp: number;
   emoji: string;
+  image: string;
   category: "Food" | "Daily Life";
   difficulty: "Easy" | "Medium" | "Hard";
   time: string;
@@ -19,6 +26,7 @@ export interface Quest {
   location: string;
   story: string;
   description: string;
+  mission: string;
   steps: QuestStep[];
 }
 
@@ -29,6 +37,7 @@ export const quests: Quest[] = [
     subtitle: "Find the best bar snacks & perfect drink ratio",
     xp: 150,
     emoji: "🍻",
+    image: questPojangmacha,
     category: "Food",
     difficulty: "Medium",
     time: "1.5 hr",
@@ -36,6 +45,7 @@ export const quests: Quest[] = [
     location: "Euljiro, Seoul",
     story: "The neon signs flicker on as night falls in Euljiro. A tent bar owner waves you over — \"Sit, sit! Tonight you learn the real Korean drinking culture.\"",
     description: "Dive into the pojangmacha scene and discover the ultimate bar snack pairing. Try different anju dishes and figure out the ideal soju-beer ratio (somaek) like a local.",
+    mission: "Find a pojangmacha, order your best anju combo, and snap a photo of your complete spread with drinks.",
     steps: [
       { id: 1, title: "Find a Pojangmacha", description: "Locate an outdoor tent bar with a plastic-chair vibe in the Euljiro area", emoji: "⛺", type: "location" },
       { id: 2, title: "Order Your First Anju", description: "Pick a classic bar snack — try dakbal (chicken feet) or golbaengi (sea snails)", emoji: "🍢", type: "action" },
@@ -51,6 +61,7 @@ export const quests: Quest[] = [
     subtitle: "Customize the perfect cup of ramyeon",
     xp: 100,
     emoji: "🍜",
+    image: questRamen,
     category: "Food",
     difficulty: "Easy",
     time: "30 min",
@@ -58,6 +69,7 @@ export const quests: Quest[] = [
     location: "Any CU/GS25/7-Eleven, Seoul",
     story: "You walk into a brightly-lit convenience store at midnight. The hot water dispenser hums. Rows of ramyeon beckon. Tonight, you become a convenience store chef.",
     description: "Korean convenience store ramen is an art form. Pick your base, add toppings from the store shelves, and create your ultimate custom ramyeon bowl.",
+    mission: "Create your ultimate custom ramyeon with store-bought toppings and photograph your masterpiece.",
     steps: [
       { id: 1, title: "Pick Your Store", description: "Find a CU, GS25, or 7-Eleven with a hot water station and eating area", emoji: "🏪", type: "location" },
       { id: 2, title: "Choose Your Base", description: "Select a ramyeon — Shin Ramyeon, Jin Ramen, Buldak… you decide", emoji: "🍜", type: "action" },
@@ -72,6 +84,7 @@ export const quests: Quest[] = [
     subtitle: "Find a full outfit for ₩5,000 at the flea market",
     xp: 130,
     emoji: "👕",
+    image: questDongmyo,
     category: "Daily Life",
     difficulty: "Medium",
     time: "1.5 hr",
@@ -79,6 +92,7 @@ export const quests: Quest[] = [
     location: "Dongmyo & Changshin-dong, Seoul",
     story: "You step out of Dongmyo station and the chaos of the flea market hits you. Vintage jackets, retro sneakers, and hidden gems everywhere. Can you style a look for under 5,000 won?",
     description: "Explore the legendary Dongmyo flea market and nearby Changshin-dong Toy Street. Your mission: assemble a complete outfit for ₩5,000 or less, plus grab a vending machine mixed coffee.",
+    mission: "Put together a full outfit for ₩5,000 or less and take a photo wearing it.",
     steps: [
       { id: 1, title: "Enter Dongmyo Market", description: "Head to Dongmyo Flea Market — start browsing the outdoor stalls", emoji: "🏪", type: "location" },
       { id: 2, title: "Find a Top", description: "Hunt for a shirt, jacket, or hoodie under ₩2,000", emoji: "👔", type: "action" },
@@ -94,6 +108,7 @@ export const quests: Quest[] = [
     subtitle: "Beat the karaoke scoring system",
     xp: 110,
     emoji: "🎤",
+    image: questNoraebang,
     category: "Daily Life",
     difficulty: "Easy",
     time: "1 hr",
@@ -101,6 +116,7 @@ export const quests: Quest[] = [
     location: "Hongdae/Sinchon, Seoul",
     story: "The door opens to a neon-lit room. A microphone sits on the table next to two tambourines. The screen flashes: \"Select a song.\" Your vocal battle begins now.",
     description: "Experience Korean noraebang (karaoke) culture! Rent a room, pick songs, and try to beat the scoring system. Can you hit 90+ points on any song?",
+    mission: "Score 90+ points on any song at a noraebang and screenshot your score.",
     steps: [
       { id: 1, title: "Find a Noraebang", description: "Locate a coin noraebang or standard karaoke room near Hongdae", emoji: "🏢", type: "location" },
       { id: 2, title: "Pick Your Song", description: "Choose a song — K-pop, English pop, or go wild with trot", emoji: "🎵", type: "action" },
@@ -115,6 +131,7 @@ export const quests: Quest[] = [
     subtitle: "Find the best view without a guide",
     xp: 180,
     emoji: "⛰️",
+    image: questInwangsan,
     category: "Daily Life",
     difficulty: "Hard",
     time: "2.5 hr",
@@ -122,6 +139,7 @@ export const quests: Quest[] = [
     location: "Inwangsan Mountain, Seoul",
     story: "The trail ahead splits three ways. No signs in English. Somewhere up this mountain is a viewpoint that will take your breath away — but you'll have to find it yourself.",
     description: "Hike Inwangsan Mountain and discover the best viewpoint on your own. No route guide, no spoilers. Navigate the trails, explore freely, and find the spot where Seoul unfolds below you.",
+    mission: "Find the most breathtaking viewpoint on the mountain and capture a panoramic photo.",
     steps: [
       { id: 1, title: "Reach the Trailhead", description: "Get to the Inwangsan starting point near Muakjae station", emoji: "🚶", type: "location" },
       { id: 2, title: "Choose Your Path", description: "At the first fork, pick a direction — trust your instincts", emoji: "🔀", type: "action" },
