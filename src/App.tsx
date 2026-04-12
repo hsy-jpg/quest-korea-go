@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import MobileLayout from "./components/MobileLayout";
 import Index from "./pages/Index";
 import Explore from "./pages/Explore";
+import Quests from "./pages/Quests";
 import Community from "./pages/Community";
 import Profile from "./pages/Profile";
 import QuestDetail from "./pages/QuestDetail";
@@ -25,6 +26,7 @@ const App = () => (
         <MobileLayout>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/quests" element={<Quests />} />
             <Route path="/explore" element={<Explore />} />
             <Route path="/community" element={<Community />} />
             <Route path="/profile" element={<Profile />} />
