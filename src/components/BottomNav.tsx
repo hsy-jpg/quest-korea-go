@@ -1,8 +1,9 @@
-import { Home, Compass, Users, User } from "lucide-react";
+import { Home, Compass, Users, User, Swords } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const tabs = [
   { path: "/", label: "Home", icon: Home },
+  { path: "/quests", label: "Quest", icon: Swords },
   { path: "/explore", label: "Explore", icon: Compass },
   { path: "/community", label: "Community", icon: Users },
   { path: "/profile", label: "Profile", icon: User },
