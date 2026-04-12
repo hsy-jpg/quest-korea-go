@@ -8,6 +8,9 @@ import Index from "./pages/Index";
 import Explore from "./pages/Explore";
 import Quests from "./pages/Quests";
 import Community from "./pages/Community";
+import GroupChat from "./pages/GroupChat";
+import JoinGroup from "./pages/JoinGroup";
+import InviteFriends from "./pages/InviteFriends";
 import Profile from "./pages/Profile";
 import QuestDetail from "./pages/QuestDetail";
 import QuestPlay from "./pages/QuestPlay";
@@ -29,6 +32,9 @@ const App = () => (
             <Route path="/quests" element={<Quests />} />
             <Route path="/explore" element={<Explore />} />
             <Route path="/community" element={<Community />} />
+            <Route path="/community/chat" element={<GroupChat />} />
+            <Route path="/community/groups" element={<JoinGroup />} />
+            <Route path="/community/invite" element={<InviteFriends />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/quest/:id" element={<QuestDetail />} />
             <Route path="/quest/:id/play" element={<QuestPlay />} />
