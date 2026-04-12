@@ -1,5 +1,6 @@
 import { Heart, MessageCircle, Trophy, Users, MessageSquare, UserPlus, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import userSarah from "@/assets/user-sarah.jpg";
 import userYuki from "@/assets/user-yuki.jpg";
 import userTom from "@/assets/user-tom.jpg";
@@ -24,12 +25,13 @@ const recommended = [
 ];
 
 const actions = [
-  { label: "Join Group", desc: "Find travelers near you", icon: Users, color: "text-primary" },
-  { label: "Group Chat", desc: "Chat with your squad", icon: MessageSquare, color: "text-secondary" },
-  { label: "Invite Friends", desc: "Share the adventure", icon: UserPlus, color: "text-accent-foreground" },
+  { label: "Join Group", desc: "Find travelers near you", icon: Users, color: "text-primary", path: "/community/groups" },
+  { label: "Group Chat", desc: "Chat with your squad", icon: MessageSquare, color: "text-secondary", path: "/community/chat" },
+  { label: "Invite Friends", desc: "Share the adventure", icon: UserPlus, color: "text-accent-foreground", path: "/community/invite" },
 ];
 
 const Community = () => {
+  const navigate = useNavigate();
   return (
     <div className="px-5 pt-6 pb-4 space-y-5">
       <div>
@@ -42,6 +44,7 @@ const Community = () => {
         {actions.map((a) => (
           <button
             key={a.label}
+            onClick={() => navigate(a.path)}
             className="flex flex-col items-center gap-2 rounded-2xl bg-card border border-border p-4 shadow-sm transition-transform active:scale-95"
           >
             <a.icon size={22} className={a.color} />
