@@ -1,4 +1,9 @@
-import { MapPin, Search } from "lucide-react";
+import { MapPin, Search, Users } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { quests } from "@/data/quests";
+
+const peopleCounts = [12, 8, 5, 23, 3];
 
 const categories = [
   { label: "Food", emoji: "🍜" },
@@ -7,15 +12,11 @@ const categories = [
   { label: "Nightlife", emoji: "🌙" },
 ];
 
-const spots = [
-  { name: "Gyeongbokgung Palace", area: "Jongno-gu, Seoul", emoji: "🏛️" },
-  { name: "Gwangjang Market", area: "Jongno-gu, Seoul", emoji: "🥘" },
-  { name: "Bukchon Hanok Village", area: "Jongno-gu, Seoul", emoji: "🏘️" },
-];
-
 const Explore = () => {
+  const navigate = useNavigate();
+
   return (
-    <div className="px-5 pt-6">
+    <div className="px-5 pt-6 pb-4">
       <h1 className="text-2xl font-extrabold">Explore 🗺️</h1>
       <p className="text-sm text-muted-foreground mt-1">Discover quests near you</p>
 
@@ -46,15 +47,31 @@ const Explore = () => {
         </div>
       </div>
 
-      {/* Nearby */}
-      <h2 className="mt-5 text-lg font-bold">Nearby Spots</h2>
-      <div className="mt-2 flex flex-col gap-3 pb-4">
-        {spots.map((s) => (
-          <div key={s.name} className="flex items-center gap-3 rounded-2xl bg-card border border-border p-4 shadow-sm">
-            <span className="text-2xl">{s.emoji}</span>
-            <div>
-              <p className="text-sm font-bold">{s.name}</p>
-              <p className="text-xs text-muted-foreground">{s.area}</p>
+      {/* Nearby quests with social */}
+      <h2 className="mt-5 text-lg font-bold">Happening Now</h2>
+      <div className="mt-2 flex flex-col gap-3">
+        {quests.map((q, i) => (
+          <div
+            key={q.id}
+            className="rounded-2xl overflow-hidden border border-border shadow-sm bg-card"
+          >
+            <div className="relative h-32">
+              <img src={q.image} alt={q.title} className="w-full h-full object-cover" loading="lazy" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/50 to-transparent" />
+              <p className="absolute bottom-2 left-3 font-bold text-sm text-primary-foreground">{q.title}</p>
+            </div>
+            <div className="p-3 flex items-center justify-between">
+              <div className="flex items-center gap-1.5 text-muted-foreground">
+                <Users size={14} />
+                <span className="text-xs font-semibold">{peopleCounts[i % peopleCounts.length]} people doing now</span>
+              </div>
+              <Button
+                size="sm"
+                className="rounded-xl font-bold text-xs h-8 px-4"
+                onClick={() => navigate(`/quest/${q.id}`)}
+              >
+                Join
+              </Button>
             </div>
           </div>
         ))}
