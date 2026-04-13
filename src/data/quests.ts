@@ -3,6 +3,14 @@ import questRamen from "@/assets/quest-ramen.jpg";
 import questDongmyo from "@/assets/quest-dongmyo.jpg";
 import questNoraebang from "@/assets/quest-noraebang.jpg";
 import questInwangsan from "@/assets/quest-inwangsan.jpg";
+import questStreetfood from "@/assets/quest-streetfood.jpg";
+import questCafe from "@/assets/quest-cafe.jpg";
+import questHanok from "@/assets/quest-hanok.jpg";
+import questNightmarket from "@/assets/quest-nightmarket.jpg";
+import questConvstore from "@/assets/quest-convstore.jpg";
+import questPalace from "@/assets/quest-palace.jpg";
+import questNightlife from "@/assets/quest-nightlife.jpg";
+import questTeahouse from "@/assets/quest-teahouse.jpg";
 
 export interface QuestStep {
   id: number;
@@ -19,7 +27,7 @@ export interface Quest {
   xp: number;
   emoji: string;
   image: string;
-  category: "Food" | "Daily Life";
+  category: "Food" | "Culture" | "Nature" | "Nightlife" | "Shopping";
   difficulty: "Easy" | "Medium" | "Hard";
   time: string;
   distance: string;
@@ -50,9 +58,7 @@ export const quests: Quest[] = [
       { id: 1, title: "Find a Pojangmacha", description: "Locate an outdoor tent bar with a plastic-chair vibe in the Euljiro area", emoji: "⛺", type: "location" },
       { id: 2, title: "Order Your First Anju", description: "Pick a classic bar snack — try dakbal (chicken feet) or golbaengi (sea snails)", emoji: "🍢", type: "action" },
       { id: 3, title: "Mix Somaek", description: "Ask the owner for the golden ratio — mix soju and beer and taste-test it", emoji: "🍺", type: "action" },
-      { id: 4, title: "Try a Second Snack", description: "Order something different — maybe dubu-kimchi or odeng (fish cake)", emoji: "🥘", type: "action" },
-      { id: 5, title: "Snap Your Spread", description: "Take a photo of your full table setup — drinks, snacks, the whole scene", emoji: "📸", type: "photo" },
-      { id: 6, title: "Rate Your Combo", description: "Decide your favorite anju + drink combo and share your verdict", emoji: "⭐", type: "action" },
+      { id: 4, title: "Snap Your Spread", description: "Take a photo of your full table setup — drinks, snacks, the whole scene", emoji: "📸", type: "photo" },
     ],
   },
   {
@@ -71,11 +77,10 @@ export const quests: Quest[] = [
     description: "Korean convenience store ramen is an art form. Pick your base, add toppings from the store shelves, and create your ultimate custom ramyeon bowl.",
     mission: "Create your ultimate custom ramyeon with store-bought toppings and photograph your masterpiece.",
     steps: [
-      { id: 1, title: "Pick Your Store", description: "Find a CU, GS25, or 7-Eleven with a hot water station and eating area", emoji: "🏪", type: "location" },
-      { id: 2, title: "Choose Your Base", description: "Select a ramyeon — Shin Ramyeon, Jin Ramen, Buldak… you decide", emoji: "🍜", type: "action" },
-      { id: 3, title: "Grab Add-ons", description: "Pick toppings from the shelves: cheese, egg, rice, kimbap, anything goes", emoji: "🧀", type: "action" },
-      { id: 4, title: "Cook & Customize", description: "Prepare your creation at the hot water station. Add toppings artistically", emoji: "👨‍🍳", type: "action" },
-      { id: 5, title: "Photo Your Masterpiece", description: "Snap a photo of your custom ramyeon creation before eating", emoji: "📸", type: "photo" },
+      { id: 1, title: "Pick Your Store", description: "Find a CU, GS25, or 7-Eleven with a hot water station", emoji: "🏪", type: "location" },
+      { id: 2, title: "Choose Your Base", description: "Select a ramyeon — Shin Ramyeon, Jin Ramen, Buldak…", emoji: "🍜", type: "action" },
+      { id: 3, title: "Grab Add-ons", description: "Pick toppings: cheese, egg, rice, kimbap, anything goes", emoji: "🧀", type: "action" },
+      { id: 4, title: "Photo Your Masterpiece", description: "Snap a photo of your custom ramyeon creation before eating", emoji: "📸", type: "photo" },
     ],
   },
   {
@@ -85,21 +90,19 @@ export const quests: Quest[] = [
     xp: 130,
     emoji: "👕",
     image: questDongmyo,
-    category: "Daily Life",
+    category: "Shopping",
     difficulty: "Medium",
     time: "1.5 hr",
     distance: "2.0 km",
     location: "Dongmyo & Changshin-dong, Seoul",
     story: "You step out of Dongmyo station and the chaos of the flea market hits you. Vintage jackets, retro sneakers, and hidden gems everywhere. Can you style a look for under 5,000 won?",
-    description: "Explore the legendary Dongmyo flea market and nearby Changshin-dong Toy Street. Your mission: assemble a complete outfit for ₩5,000 or less, plus grab a vending machine mixed coffee.",
+    description: "Explore the legendary Dongmyo flea market. Your mission: assemble a complete outfit for ₩5,000 or less, plus grab a vending machine mixed coffee.",
     mission: "Put together a full outfit for ₩5,000 or less and take a photo wearing it.",
     steps: [
-      { id: 1, title: "Enter Dongmyo Market", description: "Head to Dongmyo Flea Market — start browsing the outdoor stalls", emoji: "🏪", type: "location" },
+      { id: 1, title: "Enter Dongmyo Market", description: "Head to Dongmyo Flea Market", emoji: "🏪", type: "location" },
       { id: 2, title: "Find a Top", description: "Hunt for a shirt, jacket, or hoodie under ₩2,000", emoji: "👔", type: "action" },
-      { id: 3, title: "Find Bottoms", description: "Score pants or a skirt for ₩2,000 or less", emoji: "👖", type: "action" },
-      { id: 4, title: "Accessorize", description: "Find a hat, belt, or accessory for ₩1,000 to complete the look", emoji: "🧢", type: "action" },
-      { id: 5, title: "Mixed Coffee Break", description: "Grab a ₩500 mixed coffee from a vending machine on Changshin-dong Toy Street", emoji: "☕", type: "action" },
-      { id: 6, title: "Photo Your Outfit", description: "Put on your ₩5,000 outfit and take a full-body photo — own the look!", emoji: "📸", type: "photo" },
+      { id: 3, title: "Complete the Look", description: "Score bottoms and an accessory for ₩3,000 or less", emoji: "👖", type: "action" },
+      { id: 4, title: "Photo Your Outfit", description: "Put on your ₩5,000 outfit and take a full-body photo!", emoji: "📸", type: "photo" },
     ],
   },
   {
@@ -109,20 +112,19 @@ export const quests: Quest[] = [
     xp: 110,
     emoji: "🎤",
     image: questNoraebang,
-    category: "Daily Life",
+    category: "Nightlife",
     difficulty: "Easy",
     time: "1 hr",
     distance: "0.5 km",
     location: "Hongdae/Sinchon, Seoul",
     story: "The door opens to a neon-lit room. A microphone sits on the table next to two tambourines. The screen flashes: \"Select a song.\" Your vocal battle begins now.",
-    description: "Experience Korean noraebang (karaoke) culture! Rent a room, pick songs, and try to beat the scoring system. Can you hit 90+ points on any song?",
+    description: "Experience Korean noraebang (karaoke) culture! Rent a room, pick songs, and try to beat the scoring system. Can you hit 90+ points?",
     mission: "Score 90+ points on any song at a noraebang and screenshot your score.",
     steps: [
-      { id: 1, title: "Find a Noraebang", description: "Locate a coin noraebang or standard karaoke room near Hongdae", emoji: "🏢", type: "location" },
-      { id: 2, title: "Pick Your Song", description: "Choose a song — K-pop, English pop, or go wild with trot", emoji: "🎵", type: "action" },
-      { id: 3, title: "First Attempt", description: "Sing your heart out and check the score on screen", emoji: "🎶", type: "action" },
-      { id: 4, title: "Beat 90 Points", description: "Keep trying until you score 90+ on any song", emoji: "💯", type: "action" },
-      { id: 5, title: "Screenshot Your Score", description: "Take a photo of the screen showing your highest score", emoji: "📸", type: "photo" },
+      { id: 1, title: "Find a Noraebang", description: "Locate a coin noraebang near Hongdae", emoji: "🏢", type: "location" },
+      { id: 2, title: "Pick Your Song", description: "Choose K-pop, English pop, or trot", emoji: "🎵", type: "action" },
+      { id: 3, title: "Beat 90 Points", description: "Keep trying until you score 90+", emoji: "💯", type: "action" },
+      { id: 4, title: "Screenshot Your Score", description: "Photo the screen showing your highest score", emoji: "📸", type: "photo" },
     ],
   },
   {
@@ -132,21 +134,195 @@ export const quests: Quest[] = [
     xp: 180,
     emoji: "⛰️",
     image: questInwangsan,
-    category: "Daily Life",
+    category: "Nature",
     difficulty: "Hard",
     time: "2.5 hr",
     distance: "4.0 km",
     location: "Inwangsan Mountain, Seoul",
-    story: "The trail ahead splits three ways. No signs in English. Somewhere up this mountain is a viewpoint that will take your breath away — but you'll have to find it yourself.",
-    description: "Hike Inwangsan Mountain and discover the best viewpoint on your own. No route guide, no spoilers. Navigate the trails, explore freely, and find the spot where Seoul unfolds below you.",
+    story: "The trail ahead splits three ways. No signs in English. Somewhere up this mountain is a viewpoint that will take your breath away.",
+    description: "Hike Inwangsan Mountain and discover the best viewpoint on your own. No route guide, no spoilers.",
     mission: "Find the most breathtaking viewpoint on the mountain and capture a panoramic photo.",
     steps: [
-      { id: 1, title: "Reach the Trailhead", description: "Get to the Inwangsan starting point near Muakjae station", emoji: "🚶", type: "location" },
-      { id: 2, title: "Choose Your Path", description: "At the first fork, pick a direction — trust your instincts", emoji: "🔀", type: "action" },
-      { id: 3, title: "Find the Fortress Wall", description: "Locate the old Seoul fortress wall along the ridge", emoji: "🏰", type: "action" },
-      { id: 4, title: "Discover Your Viewpoint", description: "Explore until you find a viewpoint that wows you — it's out there", emoji: "👀", type: "action" },
-      { id: 5, title: "Capture the View", description: "Take a panoramic photo of your discovered viewpoint", emoji: "📸", type: "photo" },
-      { id: 6, title: "Mark Your Spot", description: "Describe the location so others can find it too", emoji: "📍", type: "action" },
+      { id: 1, title: "Reach the Trailhead", description: "Get to the starting point near Muakjae station", emoji: "🚶", type: "location" },
+      { id: 2, title: "Choose Your Path", description: "At the first fork, trust your instincts", emoji: "🔀", type: "action" },
+      { id: 3, title: "Find the Fortress Wall", description: "Locate the old Seoul fortress wall", emoji: "🏰", type: "action" },
+      { id: 4, title: "Capture the View", description: "Take a panoramic photo of your discovered viewpoint", emoji: "📸", type: "photo" },
+    ],
+  },
+  {
+    id: 5,
+    title: "Gwangjang Market Food Tour",
+    subtitle: "Eat your way through Seoul's oldest market",
+    xp: 140,
+    emoji: "🥘",
+    image: questStreetfood,
+    category: "Food",
+    difficulty: "Easy",
+    time: "1.5 hr",
+    distance: "1.2 km",
+    location: "Gwangjang Market, Seoul",
+    story: "The aroma of bindaetteok frying in oil hits you before you even see the stalls. Grandmas are hand-rolling kimbap. Welcome to Seoul's oldest market.",
+    description: "Tour Gwangjang Market and try at least 3 iconic dishes: bindaetteok (mung bean pancake), mayak kimbap (addictive mini rolls), and yukhoe (raw beef tartare).",
+    mission: "Try 3 different dishes and photograph each one with the stall in the background.",
+    steps: [
+      { id: 1, title: "Enter Gwangjang Market", description: "Find the main entrance on Jongno", emoji: "🏪", type: "location" },
+      { id: 2, title: "Try Bindaetteok", description: "Order a crispy mung bean pancake from a stall", emoji: "🥞", type: "action" },
+      { id: 3, title: "Try Mayak Kimbap", description: "Find the famous mini kimbap stall", emoji: "🍙", type: "action" },
+      { id: 4, title: "Photo Your Food Tour", description: "Snap your favorite dish with the market vibe", emoji: "📸", type: "photo" },
+    ],
+  },
+  {
+    id: 6,
+    title: "Hidden Cafe Hunter",
+    subtitle: "Discover Seoul's most Instagram-worthy cafe",
+    xp: 120,
+    emoji: "☕",
+    image: questCafe,
+    category: "Culture",
+    difficulty: "Easy",
+    time: "1 hr",
+    distance: "0.8 km",
+    location: "Ikseon-dong / Seongsu, Seoul",
+    story: "Down an alley so narrow two people can barely pass, a wooden door hides one of Seoul's most beautiful cafes. The latte art alone is worth the journey.",
+    description: "Seoul's cafe culture is world-class. Find a hidden gem cafe in Ikseon-dong or Seongsu-dong. Order a signature drink and capture the aesthetic.",
+    mission: "Find a hidden cafe, order their signature drink, and photograph the perfect flat lay.",
+    steps: [
+      { id: 1, title: "Explore the Alley", description: "Walk through Ikseon-dong or Seongsu-dong alleys", emoji: "🚶", type: "location" },
+      { id: 2, title: "Find a Hidden Spot", description: "Look for a cafe with unique decor or vibe", emoji: "🔍", type: "action" },
+      { id: 3, title: "Order the Signature", description: "Ask for the house special or most popular drink", emoji: "☕", type: "action" },
+      { id: 4, title: "Capture the Aesthetic", description: "Take an Instagram-worthy photo of your drink + cafe", emoji: "📸", type: "photo" },
+    ],
+  },
+  {
+    id: 7,
+    title: "Bukchon Hanok Village Walk",
+    subtitle: "Step back in time through traditional Korea",
+    xp: 130,
+    emoji: "🏠",
+    image: questHanok,
+    category: "Culture",
+    difficulty: "Easy",
+    time: "1.5 hr",
+    distance: "1.5 km",
+    location: "Bukchon, Seoul",
+    story: "The wooden gates creak as you enter a 600-year-old neighborhood. Between the hanok rooftops, you can see N Seoul Tower in the distance. Past meets present.",
+    description: "Walk through Bukchon Hanok Village, one of Seoul's most preserved traditional neighborhoods. Find the iconic viewpoint and explore the narrow alleys.",
+    mission: "Find the famous Bukchon 8-gyeong viewpoint and take a photo with the hanok rooftops.",
+    steps: [
+      { id: 1, title: "Enter Bukchon", description: "Start from Anguk Station exit 2", emoji: "🚶", type: "location" },
+      { id: 2, title: "Explore the Alleys", description: "Walk the narrow paths between traditional houses", emoji: "🏠", type: "action" },
+      { id: 3, title: "Find the Viewpoint", description: "Locate the famous Instagram spot with rooftops", emoji: "👀", type: "action" },
+      { id: 4, title: "Capture the View", description: "Photo the iconic hanok rooftop scene", emoji: "📸", type: "photo" },
+    ],
+  },
+  {
+    id: 8,
+    title: "Myeongdong Night Market Crawl",
+    subtitle: "Master the art of Korean street food at night",
+    xp: 120,
+    emoji: "🌙",
+    image: questNightmarket,
+    category: "Nightlife",
+    difficulty: "Easy",
+    time: "1 hr",
+    distance: "0.5 km",
+    location: "Myeongdong, Seoul",
+    story: "Steam rises from a dozen food carts. The smell of tornado potatoes and egg bread fills the air. Myeongdong at night is a street food paradise.",
+    description: "Explore Myeongdong's famous night food stalls. Try the tornado potato, egg bread, and at least one thing you've never seen before.",
+    mission: "Try 3 different street foods and capture a photo of the most unique one.",
+    steps: [
+      { id: 1, title: "Enter Myeongdong", description: "Head to the main shopping street at night", emoji: "🌙", type: "location" },
+      { id: 2, title: "Try Tornado Potato", description: "Find the iconic spiral-cut potato on a stick", emoji: "🥔", type: "action" },
+      { id: 3, title: "Try Something New", description: "Pick a food you've never seen before", emoji: "🤔", type: "action" },
+      { id: 4, title: "Photo the Best One", description: "Snap your most unique street food find", emoji: "📸", type: "photo" },
+    ],
+  },
+  {
+    id: 9,
+    title: "Convenience Store Challenge",
+    subtitle: "Build the best meal for under ₩5,000",
+    xp: 90,
+    emoji: "🏪",
+    image: questConvstore,
+    category: "Food",
+    difficulty: "Easy",
+    time: "30 min",
+    distance: "0.2 km",
+    location: "Any Convenience Store, Seoul",
+    story: "It's 2 AM. You're hungry. The convenience store glows like a beacon. ₩5,000 in your pocket. Challenge accepted.",
+    description: "Korean convenience stores are a culinary adventure. Build the most creative and delicious meal for under ₩5,000 using only store items.",
+    mission: "Assemble a complete meal under ₩5,000 and photograph your convenience store feast.",
+    steps: [
+      { id: 1, title: "Enter Any Store", description: "Find a CU, GS25, or 7-Eleven nearby", emoji: "🏪", type: "location" },
+      { id: 2, title: "Plan Your Meal", description: "Browse and pick items that total under ₩5,000", emoji: "🛒", type: "action" },
+      { id: 3, title: "Prepare & Eat", description: "Heat, assemble, and enjoy your creation", emoji: "👨‍🍳", type: "action" },
+      { id: 4, title: "Photo Your Feast", description: "Capture your budget convenience store meal", emoji: "📸", type: "photo" },
+    ],
+  },
+  {
+    id: 10,
+    title: "Gyeongbokgung Palace Explorer",
+    subtitle: "Discover the secrets of Korea's grandest palace",
+    xp: 160,
+    emoji: "👑",
+    image: questPalace,
+    category: "Culture",
+    difficulty: "Medium",
+    time: "2 hr",
+    distance: "2.5 km",
+    location: "Gyeongbokgung, Seoul",
+    story: "The massive wooden gates swing open. 600 years of Korean history stretches before you. Guards in traditional armor stand watch. Your palace adventure begins.",
+    description: "Explore Gyeongbokgung Palace and find its hidden spots. Watch the guard changing ceremony and discover the secret garden.",
+    mission: "Find 3 iconic spots in the palace and photograph the most impressive one.",
+    steps: [
+      { id: 1, title: "Enter the Palace", description: "Enter through Gwanghwamun Gate", emoji: "🏛️", type: "location" },
+      { id: 2, title: "Watch the Guards", description: "Catch the changing of the guard ceremony", emoji: "💂", type: "action" },
+      { id: 3, title: "Find the Pavilion", description: "Locate Gyeonghoeru Pavilion on the pond", emoji: "🏯", type: "action" },
+      { id: 4, title: "Capture Palace Beauty", description: "Take your best photo of the palace grounds", emoji: "📸", type: "photo" },
+    ],
+  },
+  {
+    id: 11,
+    title: "Hongdae After Dark",
+    subtitle: "Experience Seoul's wildest nightlife district",
+    xp: 170,
+    emoji: "🎉",
+    image: questNightlife,
+    category: "Nightlife",
+    difficulty: "Medium",
+    time: "2 hr",
+    distance: "1.0 km",
+    location: "Hongdae, Seoul",
+    story: "Bass thumps from underground clubs. Street performers draw crowds. The energy of Hongdae at night is electric. Time to experience Seoul after dark.",
+    description: "Explore Hongdae's vibrant nightlife — watch street performers, visit a themed bar, and soak in the energy of Seoul's most exciting neighborhood.",
+    mission: "Watch a street performance, visit a unique bar, and capture the Hongdae night vibe.",
+    steps: [
+      { id: 1, title: "Find the Main Stage", description: "Head to Hongdae playground area", emoji: "🎤", type: "location" },
+      { id: 2, title: "Watch a Performance", description: "Find a street performer or busker", emoji: "🎸", type: "action" },
+      { id: 3, title: "Visit a Themed Bar", description: "Find a unique or themed bar in the alleys", emoji: "🍸", type: "action" },
+      { id: 4, title: "Capture the Vibe", description: "Photo the Hongdae nightlife atmosphere", emoji: "📸", type: "photo" },
+    ],
+  },
+  {
+    id: 12,
+    title: "Traditional Tea Ceremony",
+    subtitle: "Find peace in a traditional Korean tea house",
+    xp: 100,
+    emoji: "🍵",
+    image: questTeahouse,
+    category: "Culture",
+    difficulty: "Easy",
+    time: "1 hr",
+    distance: "0.6 km",
+    location: "Insadong, Seoul",
+    story: "You duck into a quiet alley off busy Insadong. Behind a wooden door, time slows down. The gentle sound of water pouring into a ceramic cup fills the room.",
+    description: "Discover Korean tea culture in the traditional teahouse streets of Insadong. Try a traditional tea and enjoy the serene atmosphere.",
+    mission: "Find a traditional tea house, order a Korean tea, and photograph the peaceful setting.",
+    steps: [
+      { id: 1, title: "Walk Insadong", description: "Explore the traditional art street", emoji: "🚶", type: "location" },
+      { id: 2, title: "Find a Tea House", description: "Look for a traditional-style tea shop", emoji: "🏠", type: "action" },
+      { id: 3, title: "Order Korean Tea", description: "Try omija-cha, yuja-cha, or ssanghwa-tang", emoji: "🍵", type: "action" },
+      { id: 4, title: "Capture the Calm", description: "Photo the tea and the serene atmosphere", emoji: "📸", type: "photo" },
     ],
   },
 ];
@@ -159,5 +335,8 @@ export const difficultyColor = (d: string) => {
 
 export const categoryColor = (c: string) => {
   if (c === "Food") return "bg-primary/15 text-primary";
-  return "bg-secondary/15 text-secondary";
+  if (c === "Culture") return "bg-accent/20 text-accent-foreground";
+  if (c === "Nature") return "bg-success/15 text-success";
+  if (c === "Nightlife") return "bg-destructive/15 text-destructive";
+  return "bg-secondary/15 text-secondary-foreground";
 };

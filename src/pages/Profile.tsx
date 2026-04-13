@@ -1,6 +1,8 @@
-import { Award, Flame, MapPin, Zap, Camera, Users, Heart, Settings } from "lucide-react";
+import { useState } from "react";
+import { Award, Flame, MapPin, Zap, Camera, Users, Heart, Settings, PenLine } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 import userSarah from "@/assets/user-sarah.jpg";
 import journalFood from "@/assets/journal-food.jpg";
 import journalView from "@/assets/journal-view.jpg";
@@ -36,7 +38,24 @@ const journalPosts = [
   },
 ];
 
+const rewardStamps = [
+  { label: "Pojangmacha", emoji: "🍻", completed: true },
+  { label: "Ramen Chef", emoji: "🍜", completed: true },
+  { label: "Thrift King", emoji: "👕", completed: true },
+  { label: "Noraebang", emoji: "🎤", completed: false },
+  { label: "Inwangsan", emoji: "⛰️", completed: false },
+  { label: "Food Tour", emoji: "🥘", completed: false },
+  { label: "Cafe Hunter", emoji: "☕", completed: false },
+  { label: "Hanok Walk", emoji: "🏠", completed: false },
+  { label: "Night Market", emoji: "🌙", completed: false },
+  { label: "Palace", emoji: "👑", completed: false },
+];
+
+const completedCount = rewardStamps.filter((s) => s.completed).length;
+
 const Profile = () => {
+  const [showJournalForm, setShowJournalForm] = useState(false);
+
   return (
     <div className="pb-4">
       {/* Header */}
@@ -107,6 +126,46 @@ const Profile = () => {
         </div>
       </div>
 
+      {/* Reward Stamp Chart */}
+      <div className="mt-5 mx-5">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <span className="text-lg">🏆</span>
+            <h2 className="font-bold">Reward Chart</h2>
+          </div>
+          <span className="text-xs font-bold text-primary">{completedCount}/{rewardStamps.length} completed</span>
+        </div>
+        <div className="rounded-2xl bg-card border border-border p-4 shadow-sm">
+          <Progress
+            value={(completedCount / rewardStamps.length) * 100}
+            className="h-2.5 rounded-full bg-muted [&>div]:bg-primary [&>div]:rounded-full mb-4"
+          />
+          <div className="grid grid-cols-5 gap-3">
+            {rewardStamps.map((stamp) => (
+              <div key={stamp.label} className="flex flex-col items-center gap-1">
+                <div
+                  className={`w-12 h-12 rounded-full flex items-center justify-center text-xl border-2 transition-all ${
+                    stamp.completed
+                      ? "bg-primary/10 border-primary shadow-sm"
+                      : "bg-muted/50 border-border opacity-40"
+                  }`}
+                >
+                  {stamp.completed ? stamp.emoji : "🔒"}
+                </div>
+                <span className={`text-[9px] font-semibold text-center leading-tight ${
+                  stamp.completed ? "text-foreground" : "text-muted-foreground"
+                }`}>
+                  {stamp.label}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-[11px] text-muted-foreground mt-4">
+            Complete {rewardStamps.length - completedCount} more quests to fill your stamp card! 🎉
+          </p>
+        </div>
+      </div>
+
       {/* Journal Tabs */}
       <div className="mt-6 mx-5">
         <Tabs defaultValue="journal">
@@ -120,6 +179,33 @@ const Profile = () => {
           </TabsList>
 
           <TabsContent value="journal" className="mt-4 space-y-4">
+            {/* Write Journal Button */}
+            <Button
+              variant="outline"
+              className="w-full rounded-xl h-12 font-bold gap-2 border-dashed border-2"
+              onClick={() => setShowJournalForm(!showJournalForm)}
+            >
+              <PenLine size={16} />
+              Write Journal Entry
+            </Button>
+
+            {showJournalForm && (
+              <div className="rounded-2xl border border-border bg-card p-4 shadow-sm space-y-3">
+                <textarea
+                  placeholder="Write about your adventure today..."
+                  className="w-full rounded-xl border border-border bg-background p-3 text-sm resize-none min-h-[80px] focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+                <div className="flex gap-2">
+                  <Button size="sm" variant="outline" className="rounded-lg text-xs gap-1.5">
+                    <Camera size={14} /> Add Photo
+                  </Button>
+                  <Button size="sm" className="rounded-lg text-xs ml-auto">
+                    Post
+                  </Button>
+                </div>
+              </div>
+            )}
+
             {journalPosts.map((post, i) => (
               <div key={i} className="rounded-2xl overflow-hidden border border-border shadow-sm bg-card">
                 <img

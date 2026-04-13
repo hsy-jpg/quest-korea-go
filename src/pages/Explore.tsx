@@ -1,11 +1,13 @@
+import { useState } from "react";
 import { MapPin, Search, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { quests } from "@/data/quests";
 
-const peopleCounts = [12, 8, 5, 23, 3];
+const peopleCounts = [12, 8, 5, 23, 3, 15, 9, 7, 18, 4, 11, 6, 14];
 
 const categories = [
+  { label: "All", emoji: "✨" },
   { label: "Food", emoji: "🍜" },
   { label: "Culture", emoji: "🎎" },
   { label: "Nature", emoji: "🌿" },
@@ -14,6 +16,11 @@ const categories = [
 
 const Explore = () => {
   const navigate = useNavigate();
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredQuests = activeCategory === "All"
+    ? quests
+    : quests.filter((q) => q.category === activeCategory);
 
   return (
     <div className="px-5 pt-6 pb-4">
@@ -27,14 +34,19 @@ const Explore = () => {
       </div>
 
       {/* Categories */}
-      <div className="mt-5 flex gap-3">
+      <div className="mt-5 flex gap-2 overflow-x-auto scrollbar-hide">
         {categories.map((c) => (
           <button
             key={c.label}
-            className="flex flex-1 flex-col items-center gap-1 rounded-xl bg-card border border-border py-3 transition-transform active:scale-95"
+            onClick={() => setActiveCategory(c.label === "All" ? "All" : c.label)}
+            className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all whitespace-nowrap border ${
+              activeCategory === (c.label === "All" ? "All" : c.label)
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-card border-border text-foreground"
+            }`}
           >
-            <span className="text-xl">{c.emoji}</span>
-            <span className="text-xs font-semibold">{c.label}</span>
+            <span>{c.emoji}</span>
+            <span>{c.label}</span>
           </button>
         ))}
       </div>
@@ -48,9 +60,11 @@ const Explore = () => {
       </div>
 
       {/* Nearby quests with social */}
-      <h2 className="mt-5 text-lg font-bold">Happening Now</h2>
+      <h2 className="mt-5 text-lg font-bold">
+        {activeCategory === "All" ? "Happening Now" : `${activeCategory} Quests`}
+      </h2>
       <div className="mt-2 flex flex-col gap-3">
-        {quests.map((q, i) => (
+        {filteredQuests.map((q, i) => (
           <div
             key={q.id}
             className="rounded-2xl overflow-hidden border border-border shadow-sm bg-card"
