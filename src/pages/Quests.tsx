@@ -5,13 +5,15 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { quests, difficultyColor } from "@/data/quests";
 
-const categories = ["For You", "Activity", "Shopping", "K-pop"] as const;
+const categories = ["For You", "Food", "Culture", "Shopping", "Nightlife", "Nature"] as const;
 
 const categoryMap: Record<string, typeof quests> = {
   "For You": quests,
-  Activity: quests.filter((q) => q.category === "Daily Life"),
-  Shopping: quests.filter((q) => q.category === "Daily Life"),
-  "K-pop": quests.filter((q) => q.category === "Food"),
+  Food: quests.filter((q) => q.category === "Food"),
+  Culture: quests.filter((q) => q.category === "Culture"),
+  Shopping: quests.filter((q) => q.category === "Shopping"),
+  Nightlife: quests.filter((q) => q.category === "Nightlife"),
+  Nature: quests.filter((q) => q.category === "Nature"),
 };
 
 const QuestCard = ({ quest, onClick }: { quest: (typeof quests)[0]; onClick: () => void }) => (
@@ -60,19 +62,29 @@ const Quests = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-4">
-        <TabsList className="mx-5 w-[calc(100%-2.5rem)] grid grid-cols-4 h-11 rounded-xl bg-muted">
-          {categories.map((c) => (
-            <TabsTrigger key={c} value={c} className="rounded-lg text-xs font-bold data-[state=active]:bg-card data-[state=active]:shadow-sm">
-              {c}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+        <div className="px-5 overflow-x-auto scrollbar-hide">
+          <TabsList className="inline-flex h-11 rounded-xl bg-muted gap-1 w-auto min-w-full">
+            {categories.map((c) => (
+              <TabsTrigger key={c} value={c} className="rounded-lg text-xs font-bold px-4 data-[state=active]:bg-card data-[state=active]:shadow-sm whitespace-nowrap">
+                {c}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
 
         {categories.map((c) => (
           <TabsContent key={c} value={c} className="px-5 mt-4 space-y-4">
-            {displayQuests.map((q) => (
-              <QuestCard key={q.id} quest={q} onClick={() => navigate(`/quest/${q.id}`)} />
-            ))}
+            {(categoryMap[c] || []).length === 0 ? (
+              <p className="text-center text-muted-foreground text-sm py-8">No quests in this category yet</p>
+            ) : (
+              displayQuests
+                .filter(() => activeTab === c)
+                .length > 0 ? displayQuests.map((q) => (
+                <QuestCard key={q.id} quest={q} onClick={() => navigate(`/quest/${q.id}`)} />
+              )) : (categoryMap[c] || []).map((q) => (
+                <QuestCard key={q.id} quest={q} onClick={() => navigate(`/quest/${q.id}`)} />
+              ))
+            )}
           </TabsContent>
         ))}
       </Tabs>
