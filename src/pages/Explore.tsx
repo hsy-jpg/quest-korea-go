@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Search, Users, X, ArrowLeft, Plus, Minus, Locate } from "lucide-react";
+import { Search, Users, X, Plus, Minus, Locate, Layers } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { quests, type Quest } from "@/data/quests";
 import mapCity from "@/assets/map-seoul-city.jpg";
-import mapArea from "@/assets/map-seoul-area.jpg";
+import mapDistrict from "@/assets/map-seoul-district.jpg";
+import mapStreet from "@/assets/map-seoul-street.jpg";
 
 const peopleCounts = [12, 8, 5, 23, 3, 15, 9, 7, 18, 4, 11, 6, 14];
 
@@ -16,21 +17,23 @@ const categories = [
   { label: "Nightlife", emoji: "🌙" },
 ];
 
-// Pin positions on the city map (% of width/height)
-const pinPositions: Record<number, { x: number; y: number }> = {
-  0: { x: 55, y: 48 },   // Pojangmacha - Euljiro
-  1: { x: 62, y: 54 },   // Convenience ramen
-  2: { x: 68, y: 45 },   // Dongmyo
-  3: { x: 38, y: 50 },   // Noraebang - Hongdae
-  4: { x: 42, y: 38 },   // Inwangsan
-  5: { x: 58, y: 50 },   // Gwangjang
-  6: { x: 60, y: 44 },   // Cafe - Ikseon
-  7: { x: 52, y: 40 },   // Bukchon
-  8: { x: 54, y: 52 },   // Myeongdong
-  9: { x: 48, y: 60 },   // Convstore
-  10: { x: 50, y: 42 },  // Gyeongbokgung
-  11: { x: 36, y: 52 },  // Hongdae
-  12: { x: 56, y: 46 },  // Insadong tea
+// Pin coordinates per zoom level. Some quests are off-frame at deeper zooms.
+// Level 1: Seoul-wide. Level 2: Jongno/Jung-gu. Level 3: Insadong street level.
+const pinCoords: Record<number, Array<{ x: number; y: number } | null>> = {
+  // [city, district, street]
+  0: [{ x: 49, y: 41 }, { x: 52, y: 50 }, null],          // Pojangmacha - Euljiro
+  1: [{ x: 46, y: 40 }, { x: 30, y: 60 }, { x: 25, y: 55 }], // Convenience ramen
+  2: [{ x: 55, y: 33 }, { x: 75, y: 35 }, null],          // Dongmyo
+  3: [{ x: 27, y: 41 }, null, null],                      // Hongdae noraebang
+  4: [{ x: 32, y: 25 }, { x: 22, y: 14 }, null],          // Inwangsan
+  5: [{ x: 53, y: 38 }, { x: 65, y: 47 }, { x: 78, y: 78 }], // Gwangjang Market
+  6: [{ x: 50, y: 39 }, { x: 58, y: 32 }, { x: 50, y: 38 }], // Cafe Insadong
+  7: [{ x: 47, y: 30 }, { x: 47, y: 12 }, { x: 50, y: 8 }],  // Bukchon
+  8: [{ x: 47, y: 41 }, { x: 42, y: 50 }, null],          // Myeongdong
+  9: [{ x: 60, y: 65 }, null, { x: 80, y: 65 }],          // Convstore
+  10: [{ x: 43, y: 30 }, { x: 23, y: 8 }, null],          // Gyeongbokgung
+  11: [{ x: 27, y: 41 }, null, null],                     // Hongdae nightlife
+  12: [{ x: 50, y: 38 }, { x: 60, y: 26 }, { x: 47, y: 50 }], // Insadong tea
 };
 
 const categoryPinColor = (c: string) => {
@@ -41,104 +44,35 @@ const categoryPinColor = (c: string) => {
   return "bg-secondary";
 };
 
+const zoomLevels = [
+  { img: mapCity, label: "SEOUL", scale: 1 },
+  { img: mapDistrict, label: "JONGNO · JUNG-GU", scale: 1 },
+  { img: mapStreet, label: "INSA-DONG", scale: 1 },
+];
+
 const Explore = () => {
   const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedQuest, setSelectedQuest] = useState<Quest | null>(null);
-  const [zoomed, setZoomed] = useState<Quest | null>(null);
+  const [zoom, setZoom] = useState(0); // 0=city, 1=district, 2=street
 
   const filteredQuests =
     activeCategory === "All" ? quests : quests.filter((q) => q.category === activeCategory);
 
-  // ZOOMED AREA VIEW
-  if (zoomed) {
-    return (
-      <div className="fixed inset-0 z-50 mx-auto max-w-md bg-background animate-fade-in">
-        <div className="relative h-full w-full overflow-hidden">
-          <img
-            src={mapArea}
-            alt="Area map"
-            className="absolute inset-0 h-full w-full object-cover animate-scale-in"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-foreground/5" />
+  const visiblePins = filteredQuests
+    .map((q) => ({ quest: q, pos: pinCoords[q.id]?.[zoom] }))
+    .filter((p): p is { quest: Quest; pos: { x: number; y: number } } => !!p.pos);
 
-          {/* Top bar */}
-          <div className="absolute top-0 left-0 right-0 p-4 flex items-center gap-2">
-            <button
-              onClick={() => setZoomed(null)}
-              className="flex items-center gap-1.5 rounded-full bg-card/95 backdrop-blur border border-border px-3 py-2 shadow-md font-bold text-sm"
-            >
-              <ArrowLeft size={16} />
-              Map
-            </button>
-            <div className="flex-1 rounded-full bg-card/95 backdrop-blur border border-border px-3 py-2 text-xs font-semibold shadow-md truncate">
-              📍 {zoomed.location}
-            </div>
-          </div>
+  const zoomIn = () => {
+    setSelectedQuest(null);
+    setZoom((z) => Math.min(z + 1, zoomLevels.length - 1));
+  };
+  const zoomOut = () => {
+    setSelectedQuest(null);
+    setZoom((z) => Math.max(z - 1, 0));
+  };
 
-          {/* Centered pin pulsing */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full">
-            <div className="relative">
-              <div
-                className={`absolute inset-0 ${categoryPinColor(zoomed.category)} rounded-full opacity-40 animate-ping`}
-              />
-              <div
-                className={`relative ${categoryPinColor(zoomed.category)} text-primary-foreground w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-lg border-2 border-background`}
-              >
-                {zoomed.emoji}
-              </div>
-              <div className="w-2 h-2 bg-foreground/40 rounded-full mx-auto mt-1" />
-            </div>
-          </div>
-
-          {/* Zoom controls */}
-          <div className="absolute right-4 top-20 flex flex-col gap-1 rounded-xl bg-card/95 backdrop-blur border border-border shadow-md overflow-hidden">
-            <button className="p-2.5 hover:bg-muted">
-              <Plus size={16} />
-            </button>
-            <div className="h-px bg-border" />
-            <button className="p-2.5 hover:bg-muted" onClick={() => setZoomed(null)}>
-              <Minus size={16} />
-            </button>
-          </div>
-          <button className="absolute right-4 top-40 p-2.5 rounded-xl bg-card/95 backdrop-blur border border-border shadow-md">
-            <Locate size={16} />
-          </button>
-
-          {/* Bottom card */}
-          <div className="absolute bottom-0 left-0 right-0 p-4 animate-fade-in">
-            <div className="rounded-2xl bg-card border border-border shadow-xl overflow-hidden">
-              <div className="relative h-32">
-                <img src={zoomed.image} alt={zoomed.title} className="w-full h-full object-cover" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
-                <div className="absolute bottom-2 left-3 right-3">
-                  <p className="text-xs font-semibold text-primary-foreground/80">{zoomed.category} · {zoomed.difficulty}</p>
-                  <h3 className="font-extrabold text-primary-foreground">{zoomed.title}</h3>
-                </div>
-              </div>
-              <div className="p-4">
-                <p className="text-xs text-muted-foreground line-clamp-2">{zoomed.description}</p>
-                <div className="mt-3 flex items-center justify-between text-xs font-semibold">
-                  <span>⏱ {zoomed.time}</span>
-                  <span>📏 {zoomed.distance}</span>
-                  <span className="flex items-center gap-1 text-muted-foreground">
-                    <Users size={12} /> {peopleCounts[zoomed.id % peopleCounts.length]}
-                  </span>
-                </div>
-                <Button
-                  className="w-full mt-3 rounded-xl font-bold h-11"
-                  onClick={() => navigate(`/quest/${zoomed.id}`)}
-                >
-                  Start Quest
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const pinSize = zoom === 0 ? 32 : zoom === 1 ? 38 : 44;
 
   return (
     <div className="px-5 pt-6 pb-4">
@@ -171,50 +105,96 @@ const Explore = () => {
 
       {/* Interactive Map */}
       <div className="mt-5 relative rounded-2xl overflow-hidden border border-border shadow-md aspect-[4/5] bg-muted">
-        <img src={mapCity} alt="Seoul map" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-        <div className="absolute inset-0 bg-foreground/5" />
+        {/* Crossfade map layers */}
+        {zoomLevels.map((lvl, i) => (
+          <img
+            key={i}
+            src={lvl.img}
+            alt={`Seoul map ${lvl.label}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out ${
+              i === zoom ? "opacity-100 scale-100" : i < zoom ? "opacity-0 scale-150" : "opacity-0 scale-75"
+            }`}
+            loading="lazy"
+          />
+        ))}
 
         {/* Pins */}
-        {filteredQuests.map((q) => {
-          const pos = pinPositions[q.id] || { x: 50, y: 50 };
-          return (
+        <div key={zoom} className="absolute inset-0 animate-fade-in">
+          {visiblePins.map(({ quest: q, pos }) => (
             <button
               key={q.id}
               onClick={() => setSelectedQuest(q)}
-              className="absolute -translate-x-1/2 -translate-y-full transition-transform hover:scale-110 active:scale-95 animate-fade-in"
+              className="absolute -translate-x-1/2 -translate-y-full transition-transform hover:scale-110 active:scale-95"
               style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
               aria-label={q.title}
             >
-              <div className="relative">
+              <div className="relative drop-shadow-lg">
                 <div
-                  className={`${categoryPinColor(q.category)} text-primary-foreground w-9 h-9 rounded-full flex items-center justify-center text-base shadow-lg border-2 border-background`}
+                  className={`${categoryPinColor(q.category)} text-primary-foreground rounded-full flex items-center justify-center shadow-lg border-2 border-background ${
+                    selectedQuest?.id === q.id ? "ring-4 ring-primary/40" : ""
+                  }`}
+                  style={{ width: pinSize, height: pinSize, fontSize: pinSize * 0.45 }}
                 >
                   {q.emoji}
                 </div>
                 <div className="w-1.5 h-1.5 bg-foreground/40 rounded-full mx-auto -mt-0.5" />
               </div>
             </button>
-          );
-        })}
+          ))}
+        </div>
+
+        {/* Top label */}
+        <div className="absolute left-3 top-3 rounded-full bg-card/95 backdrop-blur border border-border px-3 py-1 text-[10px] font-bold shadow-md">
+          {zoomLevels[zoom].label}
+        </div>
 
         {/* Zoom controls */}
-        <div className="absolute right-3 top-3 flex flex-col gap-1 rounded-xl bg-card/95 backdrop-blur border border-border shadow-md overflow-hidden">
-          <button className="p-2 hover:bg-muted">
-            <Plus size={14} />
+        <div className="absolute right-3 top-3 flex flex-col gap-0 rounded-xl bg-card/95 backdrop-blur border border-border shadow-md overflow-hidden">
+          <button
+            onClick={zoomIn}
+            disabled={zoom === zoomLevels.length - 1}
+            className="p-2.5 hover:bg-muted disabled:opacity-30 transition-colors"
+            aria-label="Zoom in"
+          >
+            <Plus size={16} />
           </button>
           <div className="h-px bg-border" />
-          <button className="p-2 hover:bg-muted">
-            <Minus size={14} />
+          <button
+            onClick={zoomOut}
+            disabled={zoom === 0}
+            className="p-2.5 hover:bg-muted disabled:opacity-30 transition-colors"
+            aria-label="Zoom out"
+          >
+            <Minus size={16} />
           </button>
         </div>
-        <div className="absolute left-3 top-3 rounded-full bg-card/95 backdrop-blur border border-border px-3 py-1 text-[10px] font-bold shadow-md">
-          SEOUL · CITY VIEW
+
+        {/* Side controls */}
+        <div className="absolute right-3 top-28 flex flex-col gap-2">
+          <button className="p-2.5 rounded-xl bg-card/95 backdrop-blur border border-border shadow-md hover:bg-muted">
+            <Locate size={16} />
+          </button>
+          <button className="p-2.5 rounded-xl bg-card/95 backdrop-blur border border-border shadow-md hover:bg-muted">
+            <Layers size={16} />
+          </button>
+        </div>
+
+        {/* Zoom level dots */}
+        <div className="absolute left-3 bottom-3 flex gap-1.5 rounded-full bg-card/95 backdrop-blur border border-border px-2.5 py-1.5 shadow-md">
+          {zoomLevels.map((_, i) => (
+            <div
+              key={i}
+              className={`w-1.5 h-1.5 rounded-full transition-all ${
+                i === zoom ? "bg-primary w-4" : "bg-muted-foreground/40"
+              }`}
+            />
+          ))}
         </div>
 
         {/* Preview card overlay */}
         {selectedQuest && (
           <div className="absolute bottom-3 left-3 right-3 animate-fade-in">
-            <div className="rounded-2xl bg-card border border-border shadow-xl overflow-hidden">
+            <div className="relative rounded-2xl bg-card border border-border shadow-xl overflow-hidden">
               <button
                 onClick={() => setSelectedQuest(null)}
                 className="absolute top-2 right-2 z-10 p-1.5 rounded-full bg-background/90 border border-border"
@@ -226,29 +206,42 @@ const Explore = () => {
                 <img
                   src={selectedQuest.image}
                   alt={selectedQuest.title}
-                  className="w-24 h-24 object-cover flex-shrink-0"
+                  className="w-24 h-28 object-cover flex-shrink-0"
                   loading="lazy"
                 />
                 <div className="p-3 flex-1 min-w-0">
                   <p className="text-[10px] font-bold text-muted-foreground uppercase">
-                    {selectedQuest.category}
+                    {selectedQuest.category} · {selectedQuest.difficulty}
                   </p>
                   <h3 className="font-bold text-sm leading-tight truncate">{selectedQuest.title}</h3>
+                  <p className="text-[10px] text-muted-foreground mt-0.5 truncate">
+                    📍 {selectedQuest.location}
+                  </p>
                   <div className="flex items-center gap-2 mt-1 text-[10px] text-muted-foreground font-semibold">
                     <span>⏱ {selectedQuest.time}</span>
                     <span>·</span>
-                    <span>{selectedQuest.distance}</span>
+                    <Users size={10} />
+                    <span>{peopleCounts[selectedQuest.id % peopleCounts.length]}</span>
                   </div>
-                  <Button
-                    size="sm"
-                    className="w-full mt-2 rounded-lg h-7 text-xs font-bold"
-                    onClick={() => {
-                      setZoomed(selectedQuest);
-                      setSelectedQuest(null);
-                    }}
-                  >
-                    Zoom In →
-                  </Button>
+                  <div className="flex gap-1.5 mt-2">
+                    {zoom < zoomLevels.length - 1 && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="flex-1 rounded-lg h-7 text-xs font-bold px-2"
+                        onClick={zoomIn}
+                      >
+                        Zoom In
+                      </Button>
+                    )}
+                    <Button
+                      size="sm"
+                      className="flex-1 rounded-lg h-7 text-xs font-bold px-2"
+                      onClick={() => navigate(`/quest/${selectedQuest.id}`)}
+                    >
+                      Start
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
