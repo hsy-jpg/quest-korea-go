@@ -17,23 +17,23 @@ const categories = [
   { label: "Nightlife", emoji: "🌙" },
 ];
 
-// Pin coordinates per zoom level. Some quests are off-frame at deeper zooms.
-// Level 1: Seoul-wide. Level 2: Jongno/Jung-gu. Level 3: Insadong street level.
+// Pin coordinates per zoom level on the illustrated Seoul map.
+// Level 0: Seoul-wide (Namsan top, palace right, hanok village left).
+// Level 1: Jongno hanok streets. Level 2: Insadong street level.
 const pinCoords: Record<number, Array<{ x: number; y: number } | null>> = {
-  // [city, district, street]
-  0: [{ x: 49, y: 41 }, { x: 52, y: 50 }, null],          // Pojangmacha - Euljiro
-  1: [{ x: 46, y: 40 }, { x: 30, y: 60 }, { x: 25, y: 55 }], // Convenience ramen
-  2: [{ x: 55, y: 33 }, { x: 75, y: 35 }, null],          // Dongmyo
-  3: [{ x: 27, y: 41 }, null, null],                      // Hongdae noraebang
-  4: [{ x: 32, y: 25 }, { x: 22, y: 14 }, null],          // Inwangsan
-  5: [{ x: 53, y: 38 }, { x: 65, y: 47 }, { x: 78, y: 78 }], // Gwangjang Market
-  6: [{ x: 50, y: 39 }, { x: 58, y: 32 }, { x: 50, y: 38 }], // Cafe Insadong
-  7: [{ x: 47, y: 30 }, { x: 47, y: 12 }, { x: 50, y: 8 }],  // Bukchon
-  8: [{ x: 47, y: 41 }, { x: 42, y: 50 }, null],          // Myeongdong
-  9: [{ x: 60, y: 65 }, null, { x: 80, y: 65 }],          // Convstore
-  10: [{ x: 43, y: 30 }, { x: 23, y: 8 }, null],          // Gyeongbokgung
-  11: [{ x: 27, y: 41 }, null, null],                     // Hongdae nightlife
-  12: [{ x: 50, y: 38 }, { x: 60, y: 26 }, { x: 47, y: 50 }], // Insadong tea
+  0: [{ x: 58, y: 62 }, { x: 70, y: 78 }, null],          // Pojangmacha
+  1: [{ x: 30, y: 75 }, { x: 28, y: 60 }, { x: 25, y: 55 }], // Convenience ramen
+  2: [{ x: 80, y: 55 }, { x: 75, y: 35 }, null],          // Dongmyo
+  3: [{ x: 22, y: 70 }, null, null],                      // Hongdae noraebang
+  4: [{ x: 50, y: 25 }, { x: 22, y: 14 }, null],          // Inwangsan
+  5: [{ x: 65, y: 70 }, { x: 65, y: 47 }, { x: 78, y: 78 }], // Gwangjang Market
+  6: [{ x: 45, y: 65 }, { x: 58, y: 32 }, { x: 50, y: 38 }], // Cafe Insadong
+  7: [{ x: 30, y: 60 }, { x: 47, y: 25 }, { x: 50, y: 18 }], // Bukchon
+  8: [{ x: 55, y: 80 }, { x: 42, y: 50 }, null],          // Myeongdong
+  9: [{ x: 78, y: 80 }, null, { x: 80, y: 65 }],          // Convstore
+  10: [{ x: 60, y: 70 }, { x: 50, y: 28 }, null],         // Gyeongbokgung
+  11: [{ x: 22, y: 80 }, null, null],                     // Hongdae nightlife
+  12: [{ x: 40, y: 70 }, { x: 60, y: 40 }, { x: 47, y: 50 }], // Insadong tea
 };
 
 const categoryPinColor = (c: string) => {
@@ -104,7 +104,7 @@ const Explore = () => {
       </div>
 
       {/* Interactive Map */}
-      <div className="mt-5 relative rounded-2xl overflow-hidden border border-border shadow-md aspect-[4/5] bg-muted">
+      <div className="mt-5 relative rounded-3xl overflow-hidden border-2 border-primary/20 shadow-[var(--shadow-soft)] aspect-square bg-muted">
         {/* Crossfade map layers */}
         {zoomLevels.map((lvl, i) => (
           <img
