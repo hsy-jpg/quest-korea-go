@@ -4,6 +4,7 @@ import { Flame, Zap, Clock, MapPin, ChevronRight, Gift, TrendingUp } from "lucid
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { quests, difficultyColor } from "@/data/quests";
+import tigerMascot from "@/assets/tiger-mascot.png";
 
 const todayQuest = quests[0];
 const trendingQuests = quests.slice(1);
@@ -30,6 +31,29 @@ const Index = () => {
               <Zap size={18} strokeWidth={2.5} />
               <span className="text-sm font-bold">320</span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tiger Mascot greeting */}
+      <div
+        className="mx-5 rounded-3xl p-4 border border-border shadow-[var(--shadow-soft)] relative overflow-hidden"
+        style={{ background: "var(--gradient-sky)" }}
+      >
+        <div className="flex items-center gap-3 relative z-10">
+          <img
+            src={tigerMascot}
+            alt="K-Quest tiger mascot"
+            className="w-20 h-20 object-contain drop-shadow-md animate-bounce-soft"
+            width={256}
+            height={256}
+          />
+          <div className="flex-1">
+            <p className="text-xs font-bold text-primary uppercase tracking-wide">Hello, Explorer!</p>
+            <p className="font-extrabold text-base leading-snug">Let's discover Seoul together 🌸</p>
+            <span className="mt-2 inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-card border border-border">
+              Lv. 4 Explorer
+            </span>
           </div>
         </div>
       </div>
