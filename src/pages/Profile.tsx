@@ -3,7 +3,7 @@ import { Award, Flame, MapPin, Zap, Camera, Users, Heart, Settings, PenLine } fr
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import userSarah from "@/assets/user-sarah.jpg";
+import tigerMascot from "@/assets/tiger-mascot.png";
 import journalFood from "@/assets/journal-food.jpg";
 import journalView from "@/assets/journal-view.jpg";
 import journalHanbok from "@/assets/journal-hanbok.jpg";
@@ -68,13 +68,21 @@ const Profile = () => {
 
       {/* Avatar & Info */}
       <div className="flex flex-col items-center mt-2">
-        <img
-          src={userSarah}
-          alt="Profile"
-          className="w-24 h-24 rounded-full object-cover border-4 border-primary/20"
-          width={512}
-          height={512}
-        />
+        <div
+          className="relative w-28 h-28 rounded-full flex items-center justify-center border-4 border-primary/30 shadow-[var(--shadow-soft)]"
+          style={{ background: "var(--gradient-blossom)" }}
+        >
+          <img
+            src={tigerMascot}
+            alt="Profile mascot"
+            className="w-24 h-24 object-contain"
+            width={256}
+            height={256}
+          />
+          <span className="absolute -bottom-1 right-0 text-[10px] font-extrabold bg-primary text-primary-foreground rounded-full px-2 py-0.5 shadow-md">
+            Lv.4
+          </span>
+        </div>
         <h2 className="mt-3 text-xl font-extrabold">Alex Traveler</h2>
         <p className="text-sm text-muted-foreground">🇺🇸 Joined March 2026</p>
       </div>
