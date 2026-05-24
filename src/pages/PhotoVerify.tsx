@@ -1,8 +1,9 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Camera, RotateCcw, Send, Zap, PartyPopper, Share2, PenLine } from "lucide-react";
+import { ArrowLeft, Camera, RotateCcw, Send, Zap, Share2, PenLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { quests } from "@/data/quests";
+import tigerMascot from "@/assets/tiger-mascot.png";
 
 type Stage = "upload" | "preview" | "complete";
 
@@ -44,62 +45,7 @@ const PhotoVerify = () => {
 
   // Mission Complete
   if (stage === "complete") {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-full px-8 text-center bg-gradient-to-b from-success/10 via-background to-background">
-        <div className="text-6xl mb-4 animate-bounce">🎉</div>
-        <div className="flex items-center gap-2 text-success mb-2">
-          <PartyPopper size={28} />
-          <h1 className="text-2xl font-extrabold">Mission Complete!</h1>
-        </div>
-        <p className="text-muted-foreground mb-6">
-          You crushed <span className="font-bold text-foreground">{quest.title}</span>
-        </p>
-
-        {photoUrl && (
-          <div className="w-full max-w-xs rounded-2xl overflow-hidden border border-border shadow-md mb-6">
-            <img src={photoUrl} alt="Your submission" className="w-full h-48 object-cover" />
-          </div>
-        )}
-
-        <div className="rounded-2xl bg-card border border-border p-6 shadow-md w-full max-w-xs mb-8">
-          <p className="text-sm text-muted-foreground mb-1">You earned</p>
-          <div className="flex items-center justify-center gap-2 text-xp">
-            <Zap size={28} />
-            <span className="text-4xl font-extrabold">{quest.xp}</span>
-            <span className="text-xl font-bold">XP</span>
-          </div>
-        </div>
-
-        <div className="w-full max-w-xs space-y-3">
-          <Button
-            className="w-full rounded-xl font-bold h-12 gap-2"
-            onClick={() => navigate(`/quest/${quest.id}/review`)}
-          >
-            <PenLine size={18} />
-            Write Review
-          </Button>
-          <Button
-            variant="outline"
-            className="w-full rounded-xl font-bold h-12 gap-2"
-            onClick={() => {
-              if (navigator.share) {
-                navigator.share({ title: `I completed ${quest.title}!`, text: `Just earned ${quest.xp} XP on Quest Korea Go!` });
-              }
-            }}
-          >
-            <Share2 size={18} />
-            Share
-          </Button>
-          <Button
-            variant="ghost"
-            className="w-full rounded-xl font-bold h-12"
-            onClick={() => navigate("/")}
-          >
-            Back to Home
-          </Button>
-        </div>
-      </div>
-    );
+    return <MissionComplete quest={quest} photoUrl={photoUrl} navigate={navigate} />;
   }
 
   // Preview stage
@@ -190,6 +136,144 @@ const PhotoVerify = () => {
           <p className="text-sm font-bold mb-1">📸 What to capture</p>
           <p className="text-xs text-muted-foreground leading-relaxed">{quest.mission}</p>
         </div>
+      </div>
+    </div>
+  );
+};
+
+type Quest = (typeof quests)[number];
+
+const CONFETTI_COLORS = [
+  "hsl(var(--primary))",
+  "hsl(var(--xp))",
+  "hsl(var(--accent))",
+  "hsl(var(--success))",
+  "hsl(var(--secondary))",
+];
+
+const MissionComplete = ({
+  quest,
+  photoUrl,
+  navigate,
+}: {
+  quest: Quest;
+  photoUrl: string | null;
+  navigate: (to: string) => void;
+}) => {
+  const confetti = useMemo(
+    () =>
+      Array.from({ length: 32 }).map((_, i) => ({
+        left: Math.random() * 100,
+        delay: Math.random() * 0.8,
+        duration: 2.2 + Math.random() * 1.2,
+        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+        size: 6 + Math.random() * 8,
+        rounded: Math.random() > 0.5,
+      })),
+    [],
+  );
+
+  return (
+    <div className="relative flex flex-col items-center min-h-full px-6 pt-8 pb-6 text-center overflow-hidden bg-gradient-to-b from-[hsl(var(--accent))]/30 via-[hsl(var(--korean-cloud))] to-background">
+      {/* Confetti */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        {confetti.map((c, i) => (
+          <span
+            key={i}
+            className="absolute top-0 block animate-confetti-fall"
+            style={{
+              left: `${c.left}%`,
+              width: c.size,
+              height: c.size,
+              background: c.color,
+              borderRadius: c.rounded ? "9999px" : "2px",
+              animationDelay: `${c.delay}s`,
+              animationDuration: `${c.duration}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Tiger mascot with celebration ring */}
+      <div className="relative mt-4 mb-2">
+        <div className="absolute inset-0 -m-6 rounded-full bg-gradient-to-br from-[hsl(var(--accent))]/60 to-[hsl(var(--primary))]/30 blur-2xl" />
+        <div className="relative w-44 h-44 flex items-center justify-center">
+          <div className="absolute inset-0 rounded-full bg-card shadow-[var(--shadow-soft)] border-4 border-white" />
+          <img
+            src={tigerMascot}
+            alt="Celebrating tiger"
+            className="relative w-36 h-36 object-contain origin-bottom animate-tiger-pop"
+          />
+          {/* Sparkles */}
+          <span className="absolute -top-2 -left-2 text-2xl animate-bounce-soft">✨</span>
+          <span className="absolute -top-1 -right-3 text-2xl animate-bounce-soft" style={{ animationDelay: "0.2s" }}>
+            🌸
+          </span>
+          <span className="absolute -bottom-1 -left-3 text-xl animate-bounce-soft" style={{ animationDelay: "0.4s" }}>
+            ⭐
+          </span>
+        </div>
+
+        {/* Paw stamp */}
+        <div className="absolute -right-4 -bottom-2 text-4xl animate-stamp-in select-none" aria-hidden>
+          🐾
+        </div>
+      </div>
+
+      {/* Title */}
+      <div className="animate-title-pop mt-3">
+        <p className="text-xs font-extrabold tracking-[0.3em] text-primary mb-1">미션 완료</p>
+        <h1 className="text-3xl font-extrabold bg-gradient-to-r from-primary to-[hsl(var(--korean-deep))] bg-clip-text text-transparent">
+          MISSION COMPLETE!
+        </h1>
+        <p className="text-sm text-muted-foreground mt-2 max-w-[16rem] mx-auto">
+          You crushed <span className="font-bold text-foreground">{quest.title}</span>
+        </p>
+      </div>
+
+      {/* XP reward */}
+      <div className="animate-xp-pop mt-5 rounded-2xl bg-card border border-border px-6 py-4 shadow-[var(--shadow-soft)] w-full max-w-xs">
+        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">You earned</p>
+        <div className="flex items-center justify-center gap-2 text-xp">
+          <Zap size={28} className="fill-current" />
+          <span className="text-5xl font-extrabold">{quest.xp}</span>
+          <span className="text-xl font-bold mt-2">XP</span>
+        </div>
+      </div>
+
+      {photoUrl && (
+        <div className="mt-4 w-24 h-24 rounded-2xl overflow-hidden border-4 border-white shadow-md rotate-3 animate-fade-in">
+          <img src={photoUrl} alt="Your submission" className="w-full h-full object-cover" />
+        </div>
+      )}
+
+      {/* Actions */}
+      <div className="w-full max-w-xs space-y-3 mt-6 animate-fade-in" style={{ animationDelay: "0.9s" }}>
+        <Button
+          className="w-full rounded-xl font-bold h-12 gap-2 shadow-[var(--shadow-soft)]"
+          onClick={() => navigate(`/quest/${quest.id}/review`)}
+        >
+          <PenLine size={18} />
+          Write Review
+        </Button>
+        <Button
+          variant="outline"
+          className="w-full rounded-xl font-bold h-12 gap-2"
+          onClick={() => {
+            if (navigator.share) {
+              navigator.share({
+                title: `I completed ${quest.title}!`,
+                text: `Just earned ${quest.xp} XP on Quest Korea Go!`,
+              });
+            }
+          }}
+        >
+          <Share2 size={18} />
+          Share
+        </Button>
+        <Button variant="ghost" className="w-full rounded-xl font-bold h-12" onClick={() => navigate("/")}>
+          Back to Home
+        </Button>
       </div>
     </div>
   );
