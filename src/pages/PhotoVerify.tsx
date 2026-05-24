@@ -45,31 +45,8 @@ const PhotoVerify = () => {
 
   // Mission Complete
   if (stage === "complete") {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-full px-8 text-center bg-gradient-to-b from-success/10 via-background to-background">
-        <div className="text-6xl mb-4 animate-bounce">🎉</div>
-        <div className="flex items-center gap-2 text-success mb-2">
-          <PartyPopper size={28} />
-          <h1 className="text-2xl font-extrabold">Mission Complete!</h1>
-        </div>
-        <p className="text-muted-foreground mb-6">
-          You crushed <span className="font-bold text-foreground">{quest.title}</span>
-        </p>
-
-        {photoUrl && (
-          <div className="w-full max-w-xs rounded-2xl overflow-hidden border border-border shadow-md mb-6">
-            <img src={photoUrl} alt="Your submission" className="w-full h-48 object-cover" />
-          </div>
-        )}
-
-        <div className="rounded-2xl bg-card border border-border p-6 shadow-md w-full max-w-xs mb-8">
-          <p className="text-sm text-muted-foreground mb-1">You earned</p>
-          <div className="flex items-center justify-center gap-2 text-xp">
-            <Zap size={28} />
-            <span className="text-4xl font-extrabold">{quest.xp}</span>
-            <span className="text-xl font-bold">XP</span>
-          </div>
-        </div>
+    return <MissionComplete quest={quest} photoUrl={photoUrl} navigate={navigate} />;
+  }
 
         <div className="w-full max-w-xs space-y-3">
           <Button
