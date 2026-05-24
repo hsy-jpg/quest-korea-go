@@ -151,6 +151,26 @@ const Explore = () => {
           />
         ))}
 
+        {/* Korean decorative overlay (cherry blossoms, hanok, Namsan Tower) */}
+        <div key={`deco-${zoom}`} className="pointer-events-none absolute inset-0 animate-fade-in">
+          {decorations[zoom]?.map((d, i) => (
+            <span
+              key={i}
+              className="absolute -translate-x-1/2 -translate-y-1/2 drop-shadow-sm select-none"
+              style={{
+                left: `${d.x}%`,
+                top: `${d.y}%`,
+                fontSize: d.size ?? 18,
+                transform: `translate(-50%, -50%) rotate(${d.rotate ?? 0}deg)`,
+                opacity: d.opacity ?? 1,
+              }}
+              aria-hidden
+            >
+              {d.icon}
+            </span>
+          ))}
+        </div>
+
         {/* Pins */}
         <div key={zoom} className="absolute inset-0 animate-fade-in">
           {visiblePins.map(({ quest: q, pos }) => (
