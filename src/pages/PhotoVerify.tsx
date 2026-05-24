@@ -48,38 +48,6 @@ const PhotoVerify = () => {
     return <MissionComplete quest={quest} photoUrl={photoUrl} navigate={navigate} />;
   }
 
-        <div className="w-full max-w-xs space-y-3">
-          <Button
-            className="w-full rounded-xl font-bold h-12 gap-2"
-            onClick={() => navigate(`/quest/${quest.id}/review`)}
-          >
-            <PenLine size={18} />
-            Write Review
-          </Button>
-          <Button
-            variant="outline"
-            className="w-full rounded-xl font-bold h-12 gap-2"
-            onClick={() => {
-              if (navigator.share) {
-                navigator.share({ title: `I completed ${quest.title}!`, text: `Just earned ${quest.xp} XP on Quest Korea Go!` });
-              }
-            }}
-          >
-            <Share2 size={18} />
-            Share
-          </Button>
-          <Button
-            variant="ghost"
-            className="w-full rounded-xl font-bold h-12"
-            onClick={() => navigate("/")}
-          >
-            Back to Home
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
   // Preview stage
   if (stage === "preview" && photoUrl) {
     return (
