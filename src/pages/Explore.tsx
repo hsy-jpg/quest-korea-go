@@ -50,6 +50,39 @@ const zoomLevels = [
   { img: mapStreet, label: "INSA-DONG", scale: 1 },
 ];
 
+// Cute Korean decorative overlays (emoji landmarks + blossoms) per zoom level.
+// Pointer-events disabled — purely decorative on top of the realistic map.
+const decorations: Record<number, Array<{ x: number; y: number; icon: string; size?: number; rotate?: number; opacity?: number }>> = {
+  0: [
+    { x: 48, y: 44, icon: "🗼", size: 22 },           // Namsan Tower
+    { x: 32, y: 30, icon: "🏯", size: 18 },           // Gyeongbokgung
+    { x: 18, y: 20, icon: "⛰️", size: 18 },           // Bukhansan
+    { x: 82, y: 26, icon: "🌸", size: 16, rotate: -15, opacity: 0.85 },
+    { x: 12, y: 60, icon: "🌸", size: 14, rotate: 25, opacity: 0.8 },
+    { x: 72, y: 72, icon: "🌸", size: 16, rotate: 10, opacity: 0.85 },
+    { x: 60, y: 88, icon: "🌊", size: 16, opacity: 0.8 },
+    { x: 88, y: 58, icon: "🏘️", size: 16 },
+  ],
+  1: [
+    { x: 25, y: 32, icon: "🏯", size: 24 },           // palace
+    { x: 70, y: 28, icon: "🏘️", size: 20 },          // hanok village
+    { x: 50, y: 60, icon: "🍵", size: 18 },
+    { x: 15, y: 70, icon: "🌸", size: 16, rotate: -10, opacity: 0.85 },
+    { x: 85, y: 75, icon: "🌸", size: 16, rotate: 20, opacity: 0.85 },
+    { x: 40, y: 18, icon: "🌸", size: 14, rotate: 5, opacity: 0.8 },
+    { x: 88, y: 50, icon: "🏮", size: 18 },
+  ],
+  2: [
+    { x: 30, y: 35, icon: "🏯", size: 22 },
+    { x: 65, y: 55, icon: "🍡", size: 20 },
+    { x: 50, y: 25, icon: "🏮", size: 18 },
+    { x: 20, y: 70, icon: "🌸", size: 16, rotate: -15, opacity: 0.85 },
+    { x: 80, y: 80, icon: "🌸", size: 16, rotate: 15, opacity: 0.85 },
+    { x: 75, y: 30, icon: "🍵", size: 18 },
+    { x: 45, y: 85, icon: "🎎", size: 20 },
+  ],
+};
+
 const Explore = () => {
   const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState("All");
@@ -117,6 +150,26 @@ const Explore = () => {
             loading="lazy"
           />
         ))}
+
+        {/* Korean decorative overlay (cherry blossoms, hanok, Namsan Tower) */}
+        <div key={`deco-${zoom}`} className="pointer-events-none absolute inset-0 animate-fade-in">
+          {decorations[zoom]?.map((d, i) => (
+            <span
+              key={i}
+              className="absolute -translate-x-1/2 -translate-y-1/2 drop-shadow-sm select-none"
+              style={{
+                left: `${d.x}%`,
+                top: `${d.y}%`,
+                fontSize: d.size ?? 18,
+                transform: `translate(-50%, -50%) rotate(${d.rotate ?? 0}deg)`,
+                opacity: d.opacity ?? 1,
+              }}
+              aria-hidden
+            >
+              {d.icon}
+            </span>
+          ))}
+        </div>
 
         {/* Pins */}
         <div key={zoom} className="absolute inset-0 animate-fade-in">
