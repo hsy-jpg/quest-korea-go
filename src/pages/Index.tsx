@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { quests, difficultyColor } from "@/data/quests";
 import tigerMascot from "@/assets/tiger-mascot.png";
+import kquestLogo from "@/assets/kquest-logo.png";
 
 const todayQuest = quests[0];
 const trendingQuests = quests.slice(1);
@@ -18,17 +19,11 @@ const Index = () => {
       {/* K-QUEST branded header */}
       <div className="px-5 pt-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[hsl(220_56%_26%)] text-primary-foreground font-extrabold shadow-md">
-            K
-          </div>
-          <div>
-            <h1 className="text-lg font-extrabold tracking-tight leading-none">
-              K-<span className="text-primary">QUEST</span>
-            </h1>
-            <p className="text-[10px] text-muted-foreground font-semibold mt-0.5">
-              한국을 탐험하는 특별한 여정
-            </p>
-          </div>
+          <img
+            src={kquestLogo}
+            alt="K-QUEST"
+            className="h-14 w-auto object-contain drop-shadow-md"
+          />
         </div>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1 rounded-full bg-card border border-border px-2 py-1 text-primary shadow-sm">
