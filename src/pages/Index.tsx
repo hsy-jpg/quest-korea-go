@@ -14,57 +14,69 @@ const Index = () => {
   const [dailyRewardClaimed, setDailyRewardClaimed] = useState(false);
 
   return (
-    <div className="pb-4 space-y-6">
-      {/* Header */}
-      <div className="px-5 pt-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-extrabold">Ready to explore Seoul? 🇰🇷</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">Your next adventure awaits</p>
+    <div className="pb-4 space-y-5">
+      {/* K-QUEST branded header */}
+      <div className="px-5 pt-6 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[hsl(220_56%_26%)] text-primary-foreground font-extrabold shadow-md">
+            K
           </div>
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1 text-primary">
-              <Flame size={18} strokeWidth={2.5} />
-              <span className="text-sm font-bold">5</span>
-            </div>
-            <div className="flex items-center gap-1 text-xp">
-              <Zap size={18} strokeWidth={2.5} />
-              <span className="text-sm font-bold">320</span>
-            </div>
+          <div>
+            <h1 className="text-lg font-extrabold tracking-tight leading-none">
+              K-<span className="text-primary">QUEST</span>
+            </h1>
+            <p className="text-[10px] text-muted-foreground font-semibold mt-0.5">
+              한국을 탐험하는 특별한 여정
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 rounded-full bg-card border border-border px-2 py-1 text-primary shadow-sm">
+            <Flame size={14} strokeWidth={2.5} />
+            <span className="text-xs font-extrabold">5</span>
+          </div>
+          <div className="flex items-center gap-1 rounded-full bg-card border border-border px-2 py-1 text-xp shadow-sm">
+            <Zap size={14} strokeWidth={2.5} />
+            <span className="text-xs font-extrabold">320</span>
           </div>
         </div>
       </div>
 
-      {/* Tiger Mascot greeting */}
-      <div
-        className="mx-5 rounded-3xl p-4 border border-border shadow-[var(--shadow-soft)] relative overflow-hidden"
-        style={{ background: "var(--gradient-sky)" }}
-      >
+      {/* Tiger mascot greeting — gradient hero card */}
+      <div className="mx-5 relative rounded-3xl p-5 overflow-hidden border border-white/70 shadow-[var(--shadow-soft)]"
+        style={{ background: "linear-gradient(160deg, hsl(212 80% 88%), hsl(217 70% 78%))" }}>
+        {/* Cloud pattern */}
+        <svg aria-hidden className="absolute inset-0 w-full h-full opacity-25 text-white" viewBox="0 0 200 120" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="1">
+          <path d="M10 30 q10 -14 24 -6 q10 -8 20 4 q8 10 -4 14 q-10 6 -18 -2 q-14 4 -22 -10z" />
+          <path d="M130 20 q10 -12 22 -4 q12 -6 18 6 q6 10 -6 12 q-12 4 -18 -2 q-12 4 -16 -12z" />
+          <path d="M40 90 q12 -14 26 -4 q10 -8 20 4 q8 10 -4 14 q-12 6 -22 -2 q-14 4 -20 -12z" />
+        </svg>
         <div className="flex items-center gap-3 relative z-10">
-          <img
-            src={tigerMascot}
-            alt="K-Quest tiger mascot"
-            className="w-20 h-20 object-contain drop-shadow-md animate-bounce-soft"
-            width={256}
-            height={256}
-          />
-          <div className="flex-1">
-            <p className="text-xs font-bold text-primary uppercase tracking-wide">Hello, Explorer!</p>
-            <p className="font-extrabold text-base leading-snug">Let's discover Seoul together 🌸</p>
-            <span className="mt-2 inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-card border border-border">
-              Lv. 4 Explorer
+          <div className="relative">
+            <div className="absolute inset-0 -m-2 rounded-full bg-white/40 blur-xl" />
+            <img
+              src={tigerMascot}
+              alt="K-Quest tiger mascot"
+              className="relative w-24 h-24 object-contain drop-shadow-lg animate-bounce-soft"
+              width={256}
+              height={256}
+            />
+            <span className="absolute -bottom-1 right-0 text-[10px] font-extrabold bg-primary text-primary-foreground rounded-full px-2 py-0.5 shadow-md">
+              Lv.4
             </span>
           </div>
+          <div className="flex-1">
+            <p className="text-[10px] font-extrabold text-[hsl(var(--korean-deep))] uppercase tracking-widest">Hello, Explorer!</p>
+            <p className="font-extrabold text-base leading-snug text-[hsl(var(--korean-deep))]">Let's discover Seoul 🌸</p>
+            <div className="mt-2 rounded-full bg-white/70 backdrop-blur p-1 pl-3 flex items-center gap-2">
+              <span className="text-[10px] font-extrabold text-primary">EXP</span>
+              <div className="flex-1 h-2 rounded-full bg-white/80 overflow-hidden">
+                <div className="h-full rounded-full bg-gradient-to-r from-primary to-[hsl(var(--korean-deep))]" style={{ width: "64%" }} />
+              </div>
+              <span className="text-[10px] font-extrabold text-muted-foreground pr-2">320/500</span>
+            </div>
+          </div>
         </div>
-      </div>
-
-      {/* Level Progress */}
-      <div className="mx-5 rounded-2xl bg-card p-4 shadow-sm border border-border">
-        <div className="flex items-center justify-between text-sm">
-          <span className="font-bold">Level 4 — Explorer</span>
-          <span className="text-muted-foreground">320 / 500 XP</span>
-        </div>
-        <Progress value={64} className="mt-2 h-3 rounded-full bg-muted [&>div]:bg-primary [&>div]:rounded-full" />
       </div>
 
       {/* Today's Quest - Image Card */}
