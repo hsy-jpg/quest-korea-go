@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -17,14 +18,18 @@ import QuestPlay from "./pages/QuestPlay";
 import PhotoVerify from "./pages/PhotoVerify";
 import QuestReview from "./pages/QuestReview";
 import NotFound from "./pages/NotFound";
+import Splash from "./components/Splash";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+const App = () => {
+  const [showSplash, setShowSplash] = useState(true);
+  return (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      {showSplash && <Splash onDone={() => setShowSplash(false)} />}
       <BrowserRouter>
         <MobileLayout>
           <Routes>
