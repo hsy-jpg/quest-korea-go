@@ -22,7 +22,7 @@ const Index = () => {
           <img
             src={kquestLogo}
             alt="K-QUEST"
-            className="h-14 w-auto object-contain drop-shadow-md"
+            className="h-20 w-auto object-contain drop-shadow-lg"
           />
         </div>
         <div className="flex items-center gap-2">
@@ -47,20 +47,24 @@ const Index = () => {
           <path d="M40 90 q12 -14 26 -4 q10 -8 20 4 q8 10 -4 14 q-12 6 -22 -2 q-14 4 -20 -12z" />
         </svg>
         <div className="flex items-center gap-3 relative z-10">
-          <div className="relative">
-            <div className="absolute inset-0 -m-2 rounded-full bg-white/40 blur-xl" />
+          <div className="relative shrink-0">
+            <div className="absolute inset-0 -m-4 rounded-full bg-white/50 blur-2xl animate-pulse" />
+            {/* Floating sparkles around tiger */}
+            <span className="absolute -top-1 -left-2 text-base animate-bounce-soft" style={{ animationDelay: "0.1s" }}>✨</span>
+            <span className="absolute -top-2 right-2 text-sm animate-bounce-soft" style={{ animationDelay: "0.5s" }}>🌸</span>
+            <span className="absolute bottom-2 -left-3 text-sm animate-bounce-soft" style={{ animationDelay: "0.8s" }}>⭐</span>
             <img
               src={tigerMascot}
               alt="K-Quest tiger mascot"
-              className="relative w-24 h-24 object-contain drop-shadow-lg animate-bounce-soft"
+              className="relative w-36 h-36 object-contain drop-shadow-xl animate-tiger-wiggle origin-bottom"
               width={256}
               height={256}
             />
-            <span className="absolute -bottom-1 right-0 text-[10px] font-extrabold bg-primary text-primary-foreground rounded-full px-2 py-0.5 shadow-md">
+            <span className="absolute -bottom-1 right-1 text-[10px] font-extrabold bg-primary text-primary-foreground rounded-full px-2 py-0.5 shadow-md">
               Lv.4
             </span>
           </div>
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <p className="text-[10px] font-extrabold text-[hsl(var(--korean-deep))] uppercase tracking-widest">Hello, Explorer!</p>
             <p className="font-extrabold text-base leading-snug text-[hsl(var(--korean-deep))]">Let's discover Seoul 🌸</p>
             <div className="mt-2 rounded-full bg-white/70 backdrop-blur p-1 pl-3 flex items-center gap-2">
