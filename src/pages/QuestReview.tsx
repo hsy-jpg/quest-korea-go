@@ -125,8 +125,9 @@ const QuestReview = () => {
                 className="transition-transform active:scale-90"
               >
                 <Star
-                  size={36}
-                  className={star <= rating ? "text-accent fill-accent" : "text-muted"}
+                  size={40}
+                  className={star <= rating ? "text-[hsl(38_95%_55%)] fill-[hsl(38_95%_55%)] drop-shadow-sm" : "text-muted-foreground/40"}
+                  strokeWidth={2}
                 />
               </button>
             ))}
@@ -158,7 +159,7 @@ const QuestReview = () => {
                   </div>
                   <div className="flex items-center gap-0.5">
                     {[1, 2, 3, 4, 5].map((s) => (
-                      <Star key={s} size={12} className={s <= r.rating ? "text-accent fill-accent" : "text-muted"} />
+                      <Star key={s} size={13} className={s <= r.rating ? "text-[hsl(38_95%_55%)] fill-[hsl(38_95%_55%)]" : "text-muted-foreground/30"} />
                     ))}
                   </div>
                 </div>

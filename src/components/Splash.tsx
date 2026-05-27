@@ -5,8 +5,8 @@ const Splash = ({ onDone }: { onDone: () => void }) => {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setLeaving(true), 1300);
-    const t2 = setTimeout(onDone, 1800);
+    const t1 = setTimeout(() => setLeaving(true), 2700);
+    const t2 = setTimeout(onDone, 3200);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
