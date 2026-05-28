@@ -2,15 +2,15 @@ import questPojangmacha from "@/assets/quest-pojangmacha.jpg";
 import questRamen from "@/assets/quest-ramen.jpg";
 import questDongmyo from "@/assets/quest-dongmyo.jpg";
 import questNoraebang from "@/assets/quest-noraebang.jpg";
-import questInwangsan from "@/assets/quest-inwangsan.jpg";
-import questStreetfood from "@/assets/quest-streetfood.jpg";
+import questBaduk from "@/assets/quest-baduk.jpg";
+import questJjimjilbang from "@/assets/quest-jjimjilbang.jpg";
 import questCafe from "@/assets/quest-cafe.jpg";
-import questHanok from "@/assets/quest-hanok.jpg";
-import questNightmarket from "@/assets/quest-nightmarket.jpg";
+import questApartmentPark from "@/assets/quest-apartment-park.jpg";
+import questHanriverPicnic from "@/assets/quest-hanriver-picnic.jpg";
 import questConvstore from "@/assets/quest-convstore.jpg";
-import questPalace from "@/assets/quest-palace.jpg";
+import questGimbap from "@/assets/quest-gimbap.jpg";
 import questNightlife from "@/assets/quest-nightlife.jpg";
-import questTeahouse from "@/assets/quest-teahouse.jpg";
+import questMarket from "@/assets/quest-market.jpg";
 
 export interface QuestStep {
   id: number;
@@ -133,7 +133,7 @@ export const quests: Quest[] = [
     subtitle: "Watch the ajusshis play Korea's oldest board game",
     xp: 120,
     emoji: "♟️",
-    image: questInwangsan,
+    image: questBaduk,
     category: "Culture",
     difficulty: "Easy",
     time: "1 hr",
@@ -155,7 +155,7 @@ export const quests: Quest[] = [
     subtitle: "Soak like a local, then sip the iconic drink",
     xp: 140,
     emoji: "🛁",
-    image: questStreetfood,
+    image: questJjimjilbang,
     category: "Culture",
     difficulty: "Easy",
     time: "2 hr",
@@ -199,7 +199,7 @@ export const quests: Quest[] = [
     subtitle: "Stroll through a real Korean residential park",
     xp: 90,
     emoji: "🌃",
-    image: questHanok,
+    image: questApartmentPark,
     category: "Culture",
     difficulty: "Easy",
     time: "45 min",
@@ -221,7 +221,7 @@ export const quests: Quest[] = [
     subtitle: "Grab a drink and sit by the river like a local",
     xp: 100,
     emoji: "🌊",
-    image: questNightmarket,
+    image: questHanriverPicnic,
     category: "Nature",
     difficulty: "Easy",
     time: "1 hr",
@@ -265,7 +265,7 @@ export const quests: Quest[] = [
     subtitle: "Eat gimbap where the locals grab lunch",
     xp: 90,
     emoji: "🍙",
-    image: questPalace,
+    image: questGimbap,
     category: "Food",
     difficulty: "Easy",
     time: "30 min",
@@ -309,7 +309,7 @@ export const quests: Quest[] = [
     subtitle: "Shop where the neighborhood ajummas shop",
     xp: 130,
     emoji: "🥬",
-    image: questTeahouse,
+    image: questMarket,
     category: "Culture",
     difficulty: "Easy",
     time: "1 hr",
