@@ -2,15 +2,15 @@ import questPojangmacha from "@/assets/quest-pojangmacha.jpg";
 import questRamen from "@/assets/quest-ramen.jpg";
 import questDongmyo from "@/assets/quest-dongmyo.jpg";
 import questNoraebang from "@/assets/quest-noraebang.jpg";
-import questInwangsan from "@/assets/quest-inwangsan.jpg";
-import questStreetfood from "@/assets/quest-streetfood.jpg";
+import questBaduk from "@/assets/quest-baduk.jpg";
+import questJjimjilbang from "@/assets/quest-jjimjilbang.jpg";
 import questCafe from "@/assets/quest-cafe.jpg";
-import questHanok from "@/assets/quest-hanok.jpg";
-import questNightmarket from "@/assets/quest-nightmarket.jpg";
+import questApartmentPark from "@/assets/quest-apartment-park.jpg";
+import questHanriverPicnic from "@/assets/quest-hanriver-picnic.jpg";
 import questConvstore from "@/assets/quest-convstore.jpg";
-import questPalace from "@/assets/quest-palace.jpg";
+import questGimbap from "@/assets/quest-gimbap.jpg";
 import questNightlife from "@/assets/quest-nightlife.jpg";
-import questTeahouse from "@/assets/quest-teahouse.jpg";
+import questMarket from "@/assets/quest-market.jpg";
 
 export interface QuestStep {
   id: number;
