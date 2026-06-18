@@ -123,6 +123,11 @@ export default {
           "0%": { opacity: "0", transform: "translateY(10px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        "item-drop": {
+          "0%": { transform: "translateY(-120px) scale(0.4) rotate(-30deg)", opacity: "0" },
+          "60%": { transform: "translateY(10px) scale(1.15) rotate(8deg)", opacity: "1" },
+          "100%": { transform: "translateY(0) scale(1) rotate(0deg)", opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
