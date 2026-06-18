@@ -4,6 +4,7 @@ import { ArrowLeft, Star, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { quests } from "@/data/quests";
+import ItemUnlock, { pickItemForQuest } from "@/components/ItemUnlock";
 import userSarah from "@/assets/user-sarah.jpg";
 import userYuki from "@/assets/user-yuki.jpg";
 import userTom from "@/assets/user-tom.jpg";
