@@ -68,19 +68,8 @@ const QuestReview = () => {
   }
 
   if (submitted) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-full px-8 text-center">
-        <div className="text-5xl mb-4">✨</div>
-        <h1 className="text-2xl font-extrabold mb-2">Thanks for your review!</h1>
-        <p className="text-muted-foreground mb-8">Your feedback helps other adventurers.</p>
-        <Button
-          className="w-full max-w-xs rounded-xl font-bold h-12"
-          onClick={() => navigate("/")}
-        >
-          Back to Home
-        </Button>
-      </div>
-    );
+    const item = pickItemForQuest(quest.id);
+    return <ItemUnlock item={item} onDone={() => navigate("/")} />;
   }
 
   return (
