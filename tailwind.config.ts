@@ -140,6 +140,7 @@ export default {
         "stamp-in": "stamp-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both",
         "title-pop": "title-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both",
         "fade-in": "fade-in 0.4s ease-out both",
+        "item-drop": "item-drop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both",
       },
     },
   },
