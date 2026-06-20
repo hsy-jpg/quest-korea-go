@@ -1,12 +1,21 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Clock, MapPin, Zap, Star, Users } from "lucide-react";
+import { ArrowLeft, Clock, MapPin, Zap, Star, Users, Info, Lightbulb, Wallet, CalendarClock, Navigation, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { quests, difficultyColor } from "@/data/quests";
+import { getQuestDetail } from "@/data/questDetails";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import SignTranslator from "@/components/SignTranslator";
 
 const QuestDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const quest = quests.find((q) => q.id === Number(id));
+  const detail = quest ? getQuestDetail(quest.id) : null;
 
   if (!quest) {
     return (
@@ -106,6 +115,101 @@ const QuestDetail = () => {
             🗺️ Map preview coming soon
           </div>
         </div>
+
+        {/* Quest Info Accordion */}
+        {detail && (
+          <div className="rounded-2xl bg-card border border-border shadow-sm px-4">
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="about" className="border-b border-border/60">
+                <AccordionTrigger className="text-sm font-bold py-3.5 hover:no-underline">
+                  <span className="flex items-center gap-2">
+                    <Info size={15} className="text-primary" /> About This Experience
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-4">
+                  {detail.about}
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="tips" className="border-b border-border/60">
+                <AccordionTrigger className="text-sm font-bold py-3.5 hover:no-underline">
+                  <span className="flex items-center gap-2">
+                    <Lightbulb size={15} className="text-accent" /> Local Tips
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-4">
+                  <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed">
+                    {detail.tips.map((t, i) => (
+                      <li key={i} className="flex gap-2">
+                        <span className="text-accent">•</span>
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="budget" className="border-b border-border/60">
+                <AccordionTrigger className="text-sm font-bold py-3.5 hover:no-underline">
+                  <span className="flex items-center gap-2">
+                    <Wallet size={15} className="text-primary" /> Budget
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-4">
+                  {detail.budget}
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="hours" className="border-b border-border/60">
+                <AccordionTrigger className="text-sm font-bold py-3.5 hover:no-underline">
+                  <span className="flex items-center gap-2">
+                    <CalendarClock size={15} className="text-primary" /> Hours
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-4">
+                  {detail.hours}
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="how" className="border-b border-border/60">
+                <AccordionTrigger className="text-sm font-bold py-3.5 hover:no-underline">
+                  <span className="flex items-center gap-2">
+                    <Navigation size={15} className="text-primary" /> How to Get There
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-4">
+                  {detail.howToGetThere}
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="signs" className="border-b-0">
+                <AccordionTrigger className="text-sm font-bold py-3.5 hover:no-underline">
+                  <span className="flex items-center gap-2">
+                    <Languages size={15} className="text-accent" /> Sign Translation
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-4 space-y-4">
+                  {detail.commonSigns && detail.commonSigns.length > 0 && (
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                        Signs you'll see
+                      </p>
+                      <div className="rounded-xl bg-muted/40 border border-border divide-y divide-border">
+                        {detail.commonSigns.map((s, i) => (
+                          <div key={i} className="flex items-center justify-between px-3 py-2 text-sm">
+                            <span className="font-bold">{s.korean}</span>
+                            <span className="text-muted-foreground text-xs">{s.meaning}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <SignTranslator />
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        )}
       </div>
 
       {/* Sticky CTA */}
