@@ -1,7 +1,15 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Clock, MapPin, Zap, Star, Users } from "lucide-react";
+import { ArrowLeft, Clock, MapPin, Zap, Star, Users, Info, Lightbulb, Wallet, CalendarClock, Navigation, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { quests, difficultyColor } from "@/data/quests";
+import { getQuestDetail } from "@/data/questDetails";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import SignTranslator from "@/components/SignTranslator";
 
 const QuestDetail = () => {
   const { id } = useParams();
