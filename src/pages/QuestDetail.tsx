@@ -15,6 +15,7 @@ const QuestDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const quest = quests.find((q) => q.id === Number(id));
+  const detail = quest ? getQuestDetail(quest.id) : null;
 
   if (!quest) {
     return (
