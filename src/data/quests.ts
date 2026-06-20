@@ -11,6 +11,9 @@ import questConvstore from "@/assets/quest-convstore.jpg";
 import questGimbap from "@/assets/quest-gimbap.jpg";
 import questNightlife from "@/assets/quest-nightlife.jpg";
 import questMarket from "@/assets/quest-market.jpg";
+import questRoseFestival from "@/assets/quest-rose-festival.jpg";
+import questHangangSummer from "@/assets/quest-hangang-summer.jpg";
+import questLanternFestival from "@/assets/quest-lantern-festival.jpg";
 
 export interface QuestStep {
   id: number;
@@ -27,7 +30,7 @@ export interface Quest {
   xp: number;
   emoji: string;
   image: string;
-  category: "Food" | "Culture" | "Nature" | "Nightlife" | "Shopping";
+  category: "Food" | "Culture" | "Nature" | "Nightlife" | "Shopping" | "Festival";
   difficulty: "Easy" | "Medium" | "Hard";
   time: string;
   distance: string;
@@ -36,6 +39,8 @@ export interface Quest {
   description: string;
   mission: string;
   steps: QuestStep[];
+  featured?: boolean;
+  featuredTag?: string;
 }
 
 export const quests: Quest[] = [
@@ -324,6 +329,78 @@ export const quests: Quest[] = [
       { id: 3, title: "Buy Something Small", description: "Hotteok, rice cake, or a piece of fruit", emoji: "💵", type: "action" },
       { id: 4, title: "Photo the Stall", description: "Snap the vendor's stand (with permission)", emoji: "📸", type: "photo" },
     ],
+  },
+  {
+    id: 13,
+    title: "Seoul Rose Festival",
+    subtitle: "Walk the pink rose tunnel at Jungnang",
+    xp: 160,
+    emoji: "🌹",
+    image: questRoseFestival,
+    category: "Festival",
+    difficulty: "Easy",
+    time: "1.5 hr",
+    distance: "1.2 km",
+    location: "Jungnang Rose Park, Seoul",
+    story: "Every May, the Jungnang stream bursts into a 5.15 km tunnel of roses. Petals fall on the path as couples drift through arches of pink and red.",
+    description: "Seoul Rose Festival (서울장미축제) takes over Jungnang-gu each May with one of Asia's longest rose tunnels, food trucks, busking stages, and night light-ups along the stream.",
+    mission: "Walk through the rose tunnel and photograph yourself under the arches in full bloom.",
+    steps: [
+      { id: 1, title: "Reach Jungnang Stream", description: "Get off at Junghwa or Sangbong station and head to the rose tunnel entrance", emoji: "🚇", type: "location" },
+      { id: 2, title: "Find the Arches", description: "Walk to the iconic pink rose tunnel section", emoji: "🌹", type: "action" },
+      { id: 3, title: "Catch a Busker", description: "Stop by a stage or food truck along the way", emoji: "🎶", type: "action" },
+      { id: 4, title: "Photo Under the Roses", description: "Snap a portrait inside the tunnel of blooms", emoji: "📸", type: "photo" },
+    ],
+    featured: true,
+    featuredTag: "May Festival",
+  },
+  {
+    id: 14,
+    title: "Hangang Summer Night Picnic",
+    subtitle: "Chimaek, fountains & breeze by the river",
+    xp: 150,
+    emoji: "🌃",
+    image: questHangangSummer,
+    category: "Festival",
+    difficulty: "Easy",
+    time: "2 hr",
+    distance: "0.5 km",
+    location: "Banpo Hangang Park, Seoul",
+    story: "Summer in Seoul lives by the Han River. Mats unroll, chicken arrives by delivery scooter, and the Banpo Bridge rainbow fountain dances over the water.",
+    description: "Catch the Banpo Moonlight Rainbow Fountain show, order chimaek by app to your picnic mat, and join the city's favorite warm-night ritual.",
+    mission: "Set up a riverside picnic and photograph the rainbow fountain show behind your spread.",
+    steps: [
+      { id: 1, title: "Reach Banpo Park", description: "Take subway line 9 to Sinbanpo and walk to the riverside", emoji: "🌉", type: "location" },
+      { id: 2, title: "Order Chimaek", description: "Use a delivery app — they bring it to your mat zone", emoji: "🍗", type: "action" },
+      { id: 3, title: "Catch the Fountain", description: "Watch the Moonlight Rainbow Fountain show (20:00 / 20:30 / 21:00)", emoji: "💦", type: "action" },
+      { id: 4, title: "Photo the Night", description: "Snap your picnic with the fountain lit up behind", emoji: "📸", type: "photo" },
+    ],
+    featured: true,
+    featuredTag: "Summer Only",
+  },
+  {
+    id: 15,
+    title: "Seoul Lantern Festival",
+    subtitle: "Glowing lanterns floating down Cheonggyecheon",
+    xp: 170,
+    emoji: "🏮",
+    image: questLanternFestival,
+    category: "Festival",
+    difficulty: "Easy",
+    time: "1.5 hr",
+    distance: "1.0 km",
+    location: "Cheonggyecheon Stream, Jongno",
+    story: "Each autumn, hundreds of handcrafted lanterns float along Cheonggyecheon. The whole downtown glows orange and red as crowds line the stream.",
+    description: "Seoul Lantern Festival (서울빛초롱축제) lights up Cheonggyecheon every November with themed lantern installations from Cheonggye Plaza to Supyo Bridge.",
+    mission: "Walk the lantern-lit stream and capture a reflection shot of the lanterns on the water.",
+    steps: [
+      { id: 1, title: "Start at Cheonggye Plaza", description: "Begin near Gwanghwamun and head east along the stream", emoji: "🏮", type: "location" },
+      { id: 2, title: "Find a Themed Section", description: "Each year features new themed lantern displays", emoji: "✨", type: "action" },
+      { id: 3, title: "Walk to Supyo Bridge", description: "Follow the glowing path through the festival route", emoji: "🌉", type: "action" },
+      { id: 4, title: "Photo the Reflection", description: "Capture the lanterns mirrored on the stream water", emoji: "📸", type: "photo" },
+    ],
+    featured: true,
+    featuredTag: "November Only",
   },
 ];
 
