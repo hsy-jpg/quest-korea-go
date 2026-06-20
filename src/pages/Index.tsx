@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Flame, Zap, Clock, MapPin, ChevronRight, Gift, TrendingUp } from "lucide-react";
+import { Flame, Zap, Clock, MapPin, ChevronRight, Gift, TrendingUp, Star } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { quests, difficultyColor } from "@/data/quests";
@@ -8,7 +8,8 @@ import tigerMascot from "@/assets/tiger-mascot.png";
 import kquestLogo from "@/assets/kquest-logo.png";
 
 const todayQuest = quests[0];
-const trendingQuests = quests.slice(1);
+const featuredQuests = quests.filter((q) => q.featured);
+const trendingQuests = quests.filter((q) => !q.featured && q.id !== todayQuest.id);
 
 const Index = () => {
   const navigate = useNavigate();
@@ -145,6 +146,68 @@ const Index = () => {
           >
             {dailyRewardClaimed ? "Claimed ✓" : "+25 XP"}
           </Button>
+        </div>
+      </div>
+
+      {/* For Today ★ — featured limited-time / seasonal quests */}
+      <div>
+        <div className="flex items-center justify-between mb-3 px-5">
+          <div className="flex items-center gap-2">
+            <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-accent to-[hsl(var(--xp))] text-white shadow-md">
+              <Star size={15} strokeWidth={2.8} fill="currentColor" />
+              <span className="absolute inset-0 rounded-full bg-accent/40 animate-ping" />
+            </span>
+            <h2 className="text-lg font-bold">
+              For Today <span className="text-accent">★</span>
+            </h2>
+          </div>
+          <span className="text-[10px] font-extrabold uppercase tracking-wider text-accent/90 bg-accent/15 px-2 py-1 rounded-full">
+            Limited
+          </span>
+        </div>
+        <div className="flex gap-3 overflow-x-auto pb-2 px-5 scrollbar-hide">
+          {featuredQuests.map((q) => (
+            <button
+              key={q.id}
+              onClick={() => navigate(`/quest/${q.id}`)}
+              className="relative min-w-[230px] max-w-[230px] rounded-2xl overflow-hidden border-2 border-accent/60 shadow-[0_8px_24px_-8px_hsl(var(--accent)/0.45)] text-left transition-transform active:scale-[0.97] shrink-0 bg-card"
+            >
+              {/* glowing star badge */}
+              <span className="absolute top-2 left-2 z-10 flex items-center gap-1 rounded-full bg-gradient-to-r from-accent to-[hsl(var(--xp))] text-white text-[10px] font-extrabold px-2 py-1 shadow-md">
+                <Star size={11} strokeWidth={3} fill="currentColor" /> {q.featuredTag ?? "Featured"}
+              </span>
+              <div className="h-32 relative">
+                <img
+                  src={q.image}
+                  alt={q.title}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  width={800}
+                  height={512}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/20 to-transparent" />
+                <span className="absolute top-2 right-2 flex items-center gap-1 text-xp bg-card/90 backdrop-blur-sm text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                  <Zap size={11} /> {q.xp}
+                </span>
+                <div className="absolute bottom-2 left-2 right-2">
+                  <p className="font-extrabold text-sm text-primary-foreground leading-tight">
+                    {q.title} <span className="text-accent">★</span>
+                  </p>
+                </div>
+              </div>
+              <div className="p-3">
+                <p className="text-[11px] text-muted-foreground line-clamp-1">{q.subtitle}</p>
+                <div className="flex items-center justify-between mt-2">
+                  <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                    <MapPin size={11} /> {q.location.split(",")[0]}
+                  </span>
+                  <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                    <Clock size={11} /> {q.time}
+                  </span>
+                </div>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
 
