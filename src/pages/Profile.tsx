@@ -131,6 +131,9 @@ const Profile = () => {
         </div>
       </div>
 
+      {/* Tiger Wardrobe */}
+      <TigerWardrobe />
+
       {/* Reward Stamp Chart */}
       <div className="mt-5 mx-5">
         <div className="flex items-center justify-between mb-3">
