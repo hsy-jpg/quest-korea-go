@@ -31,10 +31,10 @@ const TigerWardrobe = () => {
         {/* Full-body tiger preview */}
         <div className="flex flex-col items-center">
           <div
-            className="relative w-56 h-56 rounded-3xl flex items-center justify-center"
+            className="relative w-72 h-72 rounded-3xl flex items-center justify-center overflow-hidden"
             style={{ background: "var(--gradient-blossom)" }}
           >
-            <TigerAvatar items={equippedItems} size={208} animated />
+            <TigerAvatar items={equippedItems} size={288} animated />
           </div>
           <p className="mt-3 text-sm font-extrabold">K-Explorer Tiger</p>
           <p className="text-[11px] text-muted-foreground">
