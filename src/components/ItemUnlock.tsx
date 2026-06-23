@@ -1,25 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { Sparkles, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import tigerMascot from "@/assets/tiger-mascot.png";
+import TigerAvatar from "@/components/TigerAvatar";
+import { WardrobeItem } from "@/data/items";
+import { getItemForQuest } from "@/data/items";
+import { unlockItem, equipItem, getEquipped } from "@/lib/wardrobe";
+import { allItems } from "@/data/items";
 
-export interface UnlockItem {
-  name: string;
-  emoji: string;
-  /** Position over the tiger when equipped (tailwind classes) */
-  position: string;
-  /** Rotation/scale tweak when equipped */
-  equippedClass?: string;
+// Backward-compat export so other callers keep working.
+export function pickItemForQuest(questId: number): WardrobeItem {
+  return getItemForQuest(questId);
 }
-
-const ITEMS: UnlockItem[] = [
-  { name: "Bathhouse Towel Hat", emoji: "🧖", position: "-top-3 left-1/2 -translate-x-1/2", equippedClass: "text-5xl" },
-  { name: "Banana Milk", emoji: "🍌", position: "bottom-6 -right-2 rotate-12", equippedClass: "text-4xl" },
-  { name: "Baduk Glasses", emoji: "👓", position: "top-10 left-1/2 -translate-x-1/2", equippedClass: "text-4xl" },
-  { name: "Hiking Cap", emoji: "🧢", position: "-top-2 left-1/2 -translate-x-1/2", equippedClass: "text-5xl" },
-  { name: "Gimbap Charm", emoji: "🍙", position: "bottom-4 -left-2 -rotate-12", equippedClass: "text-4xl" },
-  { name: "Market Tote", emoji: "🛍️", position: "bottom-6 -left-3 -rotate-6", equippedClass: "text-4xl" },
-];
 
 const CONFETTI_COLORS = [
   "hsl(var(--primary))",
@@ -28,12 +19,19 @@ const CONFETTI_COLORS = [
   "hsl(var(--success))",
 ];
 
-export function pickItemForQuest(questId: number): UnlockItem {
-  return ITEMS[questId % ITEMS.length];
+interface Props {
+  item: WardrobeItem;
+  onDone: () => void;
 }
 
-const ItemUnlock = ({ item, onDone }: { item: UnlockItem; onDone: () => void }) => {
+const ItemUnlock = ({ item, onDone }: Props) => {
   const [stage, setStage] = useState<"unlock" | "equipped">("unlock");
+
+  // Save unlock + auto-equip on the tiger as soon as the screen opens.
+  useEffect(() => {
+    unlockItem(item.id);
+    equipItem(item);
+  }, [item]);
 
   useEffect(() => {
     const t = setTimeout(() => setStage("equipped"), 1800);
@@ -52,6 +50,14 @@ const ItemUnlock = ({ item, onDone }: { item: UnlockItem; onDone: () => void }) 
       })),
     [],
   );
+
+  // For equipped stage, show the tiger with ALL currently equipped items.
+  const equippedItems = useMemo(() => {
+    const map = getEquipped();
+    return (Object.values(map) as string[])
+      .map((id) => allItems.find((i) => i.id === id))
+      .filter((i): i is WardrobeItem => Boolean(i));
+  }, [stage]);
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center overflow-hidden bg-gradient-to-b from-[hsl(var(--accent))]/40 via-[hsl(var(--korean-cloud))] to-background animate-fade-in">
@@ -82,42 +88,25 @@ const ItemUnlock = ({ item, onDone }: { item: UnlockItem; onDone: () => void }) 
           <Sparkles size={14} className="fill-current" />
         </p>
         <h1 className="text-3xl font-extrabold bg-gradient-to-r from-primary to-[hsl(var(--korean-deep))] bg-clip-text text-transparent">
-          {stage === "unlock" ? "Item Unlocked!" : "New Outfit Equipped!"}
+          {stage === "unlock" ? `${item.name} Unlocked!` : "New Outfit Equipped!"}
         </h1>
       </div>
 
       {/* Mascot + item stage */}
-      <div className="relative w-56 h-56 flex items-center justify-center mb-4">
-        {/* Halo */}
+      <div className="relative w-64 h-64 flex items-center justify-center mb-4">
         <div className="absolute inset-0 -m-4 rounded-full bg-gradient-to-br from-[hsl(var(--accent))]/60 to-[hsl(var(--primary))]/30 blur-2xl" />
         <div className="absolute inset-0 rounded-full bg-card shadow-[var(--shadow-soft)] border-4 border-white" />
 
-        {/* Tiger */}
-        <div className="relative w-44 h-44">
-          <img
-            src={tigerMascot}
-            alt="Tiger mascot"
-            className={`absolute inset-0 w-full h-full object-contain ${
-              stage === "equipped" ? "animate-tiger-wiggle" : "animate-tiger-pop"
-            }`}
-          />
-
-          {/* Item — unlock stage: floating big in front */}
-          {stage === "unlock" && (
+        {stage === "unlock" ? (
+          <>
+            <TigerAvatar size={208} animated />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-7xl animate-item-drop drop-shadow-lg">{item.emoji}</div>
             </div>
-          )}
-
-          {/* Item — equipped stage: positioned on tiger */}
-          {stage === "equipped" && (
-            <div
-              className={`absolute ${item.position} ${item.equippedClass ?? "text-4xl"} animate-stamp-in drop-shadow-md`}
-            >
-              {item.emoji}
-            </div>
-          )}
-        </div>
+          </>
+        ) : (
+          <TigerAvatar size={208} items={equippedItems} animated />
+        )}
       </div>
 
       {/* Item card */}
@@ -126,7 +115,9 @@ const ItemUnlock = ({ item, onDone }: { item: UnlockItem; onDone: () => void }) 
           {item.emoji}
         </div>
         <div className="flex-1 text-left">
-          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Accessory</p>
+          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+            {item.slot}
+          </p>
           <p className="font-extrabold text-sm">{item.name}</p>
         </div>
         {stage === "equipped" && (

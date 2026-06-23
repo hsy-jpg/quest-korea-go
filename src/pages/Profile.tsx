@@ -3,7 +3,9 @@ import { Award, Flame, MapPin, Zap, Camera, Users, Heart, Settings, PenLine } fr
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import tigerMascot from "@/assets/tiger-mascot.png";
+import TigerAvatar from "@/components/TigerAvatar";
+import TigerWardrobe from "@/components/TigerWardrobe";
+import { useWardrobe } from "@/lib/wardrobe";
 import journalFood from "@/assets/journal-food.jpg";
 import journalView from "@/assets/journal-view.jpg";
 import journalHanbok from "@/assets/journal-hanbok.jpg";
@@ -55,6 +57,7 @@ const completedCount = rewardStamps.filter((s) => s.completed).length;
 
 const Profile = () => {
   const [showJournalForm, setShowJournalForm] = useState(false);
+  const { equippedItems } = useWardrobe();
 
   return (
     <div className="pb-4">
@@ -69,16 +72,10 @@ const Profile = () => {
       {/* Avatar & Info */}
       <div className="flex flex-col items-center mt-2">
         <div
-          className="relative w-28 h-28 rounded-full flex items-center justify-center border-4 border-primary/30 shadow-[var(--shadow-soft)]"
+          className="relative w-32 h-32 rounded-full flex items-center justify-center border-4 border-primary/30 shadow-[var(--shadow-soft)]"
           style={{ background: "var(--gradient-blossom)" }}
         >
-          <img
-            src={tigerMascot}
-            alt="Profile mascot"
-            className="w-24 h-24 object-contain"
-            width={256}
-            height={256}
-          />
+          <TigerAvatar items={equippedItems} size={112} />
           <span className="absolute -bottom-1 right-0 text-[10px] font-extrabold bg-primary text-primary-foreground rounded-full px-2 py-0.5 shadow-md">
             Lv.4
           </span>
@@ -133,6 +130,9 @@ const Profile = () => {
           ))}
         </div>
       </div>
+
+      {/* Tiger Wardrobe */}
+      <TigerWardrobe />
 
       {/* Reward Stamp Chart */}
       <div className="mt-5 mx-5">
