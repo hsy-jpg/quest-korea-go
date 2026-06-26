@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Camera, RotateCcw, Send, Zap, Share2, PenLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { quests } from "@/data/quests";
-import tigerMascot from "@/assets/tiger-mascot.png";
+import tigerMascot from "@/assets/tiger-cheer.png";
 
 type Stage = "upload" | "preview" | "complete";
 
