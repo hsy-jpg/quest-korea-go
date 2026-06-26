@@ -1,21 +1,27 @@
-import tigerMascot from "@/assets/tiger-mascot.png";
 import { WardrobeItem } from "@/data/items";
+import { tigerPoseSrc, TigerPose } from "@/lib/tigerPoses";
 
 interface TigerAvatarProps {
   items?: WardrobeItem[];
   size?: number;
   className?: string;
   animated?: boolean;
+  pose?: TigerPose;
 }
 
 /**
- * Full-body tiger mascot with equipped wardrobe items overlaid.
- * Items are positioned via item.style relative to this container.
+ * Tiger mascot with equipped wardrobe items overlaid.
+ * `pose` picks one of the character-sheet illustrations.
  */
-const TigerAvatar = ({ items = [], size = 240, className = "", animated = false }: TigerAvatarProps) => {
-  // Render order matters — outfit first (behind), then backpack, then tiger,
-  // then accessory/hat/glasses on top.
+const TigerAvatar = ({
+  items = [],
+  size = 240,
+  className = "",
+  animated = false,
+  pose = "wave",
+}: TigerAvatarProps) => {
   const layered = [...items].sort((a, b) => slotOrder(a.slot) - slotOrder(b.slot));
+  const src = tigerPoseSrc[pose];
 
   return (
     <div
@@ -23,11 +29,12 @@ const TigerAvatar = ({ items = [], size = 240, className = "", animated = false 
       style={{ width: size, height: size }}
     >
       <img
-        src={tigerMascot}
+        src={src}
         alt="Tiger mascot"
         className={`absolute inset-0 w-full h-full object-contain ${animated ? "animate-tiger-wiggle" : ""}`}
         draggable={false}
       />
+
       {layered.map((item) => (
         <span
           key={item.id}
