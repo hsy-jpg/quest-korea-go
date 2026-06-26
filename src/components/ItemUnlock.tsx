@@ -86,14 +86,15 @@ const ItemUnlock = ({ item, onDone }: Props) => {
 
         {stage === "unlock" ? (
           <>
-            <TigerAvatar size={260} animated />
+            <TigerAvatar size={260} pose="cheer" animated />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-7xl animate-item-drop drop-shadow-lg">{item.emoji}</div>
             </div>
           </>
         ) : (
-          <TigerAvatar size={260} items={[item]} animated />
+          <TigerAvatar size={260} pose="wave" items={[item]} animated />
         )}
+
       </div>
 
       <Button
