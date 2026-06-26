@@ -225,6 +225,9 @@ export const questItems: Record<number, WardrobeItem> = {
     sizeClass: "text-3xl",
     description: "Bunsikjip lunch trophy",
   },
+};
+
+
 
 export function getItemForQuest(questId: number): WardrobeItem {
   return questItems[questId] ?? questItems[0];
