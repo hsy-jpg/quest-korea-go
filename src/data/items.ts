@@ -162,7 +162,72 @@ export const questItems: Record<number, WardrobeItem> = {
     sizeClass: "text-3xl",
     description: "Seoul Lantern Festival glow",
   },
+  16: {
+    id: "cycling-helmet",
+    name: "Riverside Cycling Helmet",
+    emoji: "⛑️",
+    slot: "hat",
+    style: { top: "-2%", left: "50%", transform: "translateX(-50%)" },
+    sizeClass: "text-5xl",
+    description: "Han River bike road badge",
+  },
+  17: {
+    id: "fresh-cut",
+    name: "Fresh K-Cut Styling",
+    emoji: "💇",
+    slot: "hat",
+    style: { top: "-4%", left: "50%", transform: "translateX(-50%)" },
+    sizeClass: "text-5xl",
+    description: "Neighborhood salon makeover",
+  },
+  18: {
+    id: "hiking-cap",
+    name: "Inwangsan Hiking Cap",
+    emoji: "🧢",
+    slot: "hat",
+    style: { top: "-2%", left: "50%", transform: "translateX(-50%)" },
+    sizeClass: "text-5xl",
+    description: "Summit + makgeolli reward",
+  },
+  19: {
+    id: "indie-book",
+    name: "Indie Bookstore Find",
+    emoji: "📖",
+    slot: "accessory",
+    style: { bottom: "28%", left: "4%", transform: "rotate(-10deg)" },
+    sizeClass: "text-3xl",
+    description: "Curated by a real Seoul reader",
+  },
+  20: {
+    id: "soboro-bun",
+    name: "Soboro-ppang Charm",
+    emoji: "🥖",
+    slot: "accessory",
+    style: { bottom: "24%", right: "6%", transform: "rotate(12deg)" },
+    sizeClass: "text-3xl",
+    description: "Neighborhood bakery classic",
+  },
+  21: {
+    id: "badminton-racket",
+    name: "Park Badminton Racket",
+    emoji: "🏸",
+    slot: "accessory",
+    style: { top: "44%", right: "4%", transform: "rotate(25deg)" },
+    sizeClass: "text-3xl",
+    description: "Earned on a neighborhood court",
+  },
+  22: {
+    id: "tteokbokki-bowl",
+    name: "Spicy Tteokbokki Bowl",
+    emoji: "🥘",
+    slot: "accessory",
+    style: { bottom: "22%", right: "6%", transform: "rotate(-10deg)" },
+    sizeClass: "text-3xl",
+    description: "Bunsikjip lunch trophy",
+  },
 };
+
+
 
 export function getItemForQuest(questId: number): WardrobeItem {
   return questItems[questId] ?? questItems[0];
