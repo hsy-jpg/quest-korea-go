@@ -10,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import SignTranslator from "@/components/SignTranslator";
+import { tigerPoseSrc, poseForQuest } from "@/lib/tigerPoses";
 
 const QuestDetail = () => {
   const { id } = useParams();
