@@ -14,6 +14,13 @@ import questMarket from "@/assets/quest-market.jpg";
 import questRoseFestival from "@/assets/quest-rose-festival.jpg";
 import questHangangSummer from "@/assets/quest-hangang-summer.jpg";
 import questLanternFestival from "@/assets/quest-lantern-festival.jpg";
+import questBikeRide from "@/assets/quest-bike-ride.jpg";
+import questHairSalon from "@/assets/quest-hair-salon.jpg";
+import questInwangsan from "@/assets/quest-inwangsan.jpg";
+import questBookstore from "@/assets/quest-bookstore.jpg";
+import questBakery from "@/assets/quest-bakery.jpg";
+import questBadminton from "@/assets/quest-badminton.jpg";
+import questTteokbokki from "@/assets/quest-tteokbokki.jpg";
 
 export interface QuestStep {
   id: number;
