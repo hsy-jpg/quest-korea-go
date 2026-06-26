@@ -75,7 +75,7 @@ const Profile = () => {
           className="relative w-32 h-32 rounded-full flex items-center justify-center border-4 border-primary/30 shadow-[var(--shadow-soft)]"
           style={{ background: "var(--gradient-blossom)" }}
         >
-          <TigerAvatar items={equippedItems} size={112} />
+          <TigerAvatar items={equippedItems} size={112} pose="face" />
           <span className="absolute -bottom-1 right-0 text-[10px] font-extrabold bg-primary text-primary-foreground rounded-full px-2 py-0.5 shadow-md">
             Lv.4
           </span>
