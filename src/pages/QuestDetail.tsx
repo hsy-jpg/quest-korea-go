@@ -46,11 +46,18 @@ const QuestDetail = () => {
         >
           <ArrowLeft size={16} /> Back
         </button>
+        <img
+          src={tigerPoseSrc[poseForQuest(quest)]}
+          alt=""
+          aria-hidden
+          className="absolute bottom-2 right-3 h-32 w-auto object-contain drop-shadow-xl pointer-events-none animate-tiger-wiggle"
+        />
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <h1 className="text-2xl font-extrabold text-primary-foreground leading-tight">{quest.title}</h1>
           <p className="text-sm text-primary-foreground/80 mt-1">{quest.subtitle}</p>
         </div>
       </div>
+
 
       {/* Meta pills */}
       <div className="flex items-center gap-2.5 px-5 pt-4 flex-wrap">
