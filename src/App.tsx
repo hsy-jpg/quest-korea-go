@@ -19,6 +19,7 @@ import PhotoVerify from "./pages/PhotoVerify";
 import QuestReview from "./pages/QuestReview";
 import NotFound from "./pages/NotFound";
 import Splash from "./components/Splash";
+import PersonalizationGate from "./components/PersonalizationGate";
 
 const queryClient = new QueryClient();
 
