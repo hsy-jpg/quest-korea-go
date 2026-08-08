@@ -1,19 +1,30 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Flame, Zap, Clock, MapPin, ChevronRight, Gift, TrendingUp, Star } from "lucide-react";
+import { Flame, Zap, Clock, MapPin, ChevronRight, Gift, TrendingUp, Star, Sparkles, SlidersHorizontal } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { quests, difficultyColor } from "@/data/quests";
 import tigerMascot from "@/assets/tiger-mascot.png";
 import kquestLogo from "@/assets/kquest-logo.png";
+import PersonalizationOnboarding from "@/components/PersonalizationOnboarding";
+import { ACTIVITIES, MOODS, REGIONS, loadPrefs, recommendedQuests, type Prefs } from "@/lib/personalization";
 
 const todayQuest = quests[0];
 const featuredQuests = quests.filter((q) => q.featured);
 const trendingQuests = quests.filter((q) => !q.featured && q.id !== todayQuest.id);
 
+const labelFor = (list: readonly { id: string; emoji: string; label: string }[], id: string) => {
+  const found = list.find((x) => x.id === id);
+  return found ? `${found.emoji} ${found.label}` : id;
+};
+
 const Index = () => {
   const navigate = useNavigate();
   const [dailyRewardClaimed, setDailyRewardClaimed] = useState(false);
+  const [prefs, setPrefs] = useState<Prefs | null>(() => loadPrefs());
+  const [editingPrefs, setEditingPrefs] = useState(false);
+  const forYou = recommendedQuests(prefs, 6);
+
 
   return (
     <div className="pb-4 space-y-5">
