@@ -19,6 +19,7 @@ import PhotoVerify from "./pages/PhotoVerify";
 import QuestReview from "./pages/QuestReview";
 import NotFound from "./pages/NotFound";
 import Splash from "./components/Splash";
+import PersonalizationGate from "./components/PersonalizationGate";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ const App = () => {
       <Sonner />
       {showSplash && <Splash onDone={() => setShowSplash(false)} />}
       <BrowserRouter>
+        <PersonalizationGate ready={!showSplash} />
         <MobileLayout>
           <Routes>
             <Route path="/" element={<Index />} />

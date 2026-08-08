@@ -1,19 +1,30 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Flame, Zap, Clock, MapPin, ChevronRight, Gift, TrendingUp, Star } from "lucide-react";
+import { Flame, Zap, Clock, MapPin, ChevronRight, Gift, TrendingUp, Star, Sparkles, SlidersHorizontal } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { quests, difficultyColor } from "@/data/quests";
 import tigerMascot from "@/assets/tiger-mascot.png";
 import kquestLogo from "@/assets/kquest-logo.png";
+import PersonalizationOnboarding from "@/components/PersonalizationOnboarding";
+import { ACTIVITIES, MOODS, REGIONS, loadPrefs, recommendedQuests, type Prefs } from "@/lib/personalization";
 
 const todayQuest = quests[0];
 const featuredQuests = quests.filter((q) => q.featured);
 const trendingQuests = quests.filter((q) => !q.featured && q.id !== todayQuest.id);
 
+const labelFor = (list: readonly { id: string; emoji: string; label: string }[], id: string) => {
+  const found = list.find((x) => x.id === id);
+  return found ? `${found.emoji} ${found.label}` : id;
+};
+
 const Index = () => {
   const navigate = useNavigate();
   const [dailyRewardClaimed, setDailyRewardClaimed] = useState(false);
+  const [prefs, setPrefs] = useState<Prefs | null>(() => loadPrefs());
+  const [editingPrefs, setEditingPrefs] = useState(false);
+  const forYou = recommendedQuests(prefs, 6);
+
 
   return (
     <div className="pb-4 space-y-5">
@@ -148,6 +159,97 @@ const Index = () => {
           </Button>
         </div>
       </div>
+
+      {/* For You — personalized recommendations */}
+      <div>
+        <div className="flex items-center justify-between mb-3 px-5">
+          <div className="flex items-center gap-2">
+            <Sparkles size={18} className="text-primary" />
+            <h2 className="text-lg font-bold">For You ✨</h2>
+          </div>
+          <button
+            onClick={() => setEditingPrefs(true)}
+            className="flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-extrabold text-primary shadow-sm"
+          >
+            <SlidersHorizontal size={12} /> My Preferences
+          </button>
+        </div>
+
+        {prefs ? (
+          <>
+            <div className="px-5 flex flex-wrap gap-1.5 mb-3">
+              {prefs.moods.map((m) => (
+                <span key={m} className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
+                  {labelFor(MOODS, m)}
+                </span>
+              ))}
+              {prefs.activities.map((a) => (
+                <span key={a} className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
+                  {labelFor(ACTIVITIES, a)}
+                </span>
+              ))}
+              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">
+                {labelFor(REGIONS, prefs.region)}
+              </span>
+            </div>
+            <div className="flex gap-3 overflow-x-auto pb-2 px-5 scrollbar-hide">
+              {forYou.map((q) => (
+                <button
+                  key={q.id}
+                  onClick={() => navigate(`/quest/${q.id}`)}
+                  className="min-w-[200px] max-w-[200px] rounded-2xl overflow-hidden border border-primary/40 shadow-sm text-left transition-transform active:scale-[0.97] shrink-0 bg-card"
+                >
+                  <div className="h-28 relative">
+                    <img
+                      src={q.image}
+                      alt={q.title}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      width={800}
+                      height={512}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/55 to-transparent" />
+                    <span className="absolute bottom-2 left-2 font-bold text-sm text-primary-foreground leading-tight">
+                      {q.title}
+                    </span>
+                  </div>
+                  <div className="p-3">
+                    <p className="text-[11px] text-muted-foreground line-clamp-1">{q.subtitle}</p>
+                    <div className="flex items-center justify-between mt-2">
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${difficultyColor(q.difficulty)}`}>
+                        {q.difficulty}
+                      </span>
+                      <span className="flex items-center gap-0.5 text-xp text-xs font-bold">
+                        <Zap size={12} /> {q.xp}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="mx-5 rounded-2xl border border-dashed border-primary/50 bg-card p-4 text-center">
+            <p className="text-sm font-bold">Get quests picked for you</p>
+            <p className="text-xs text-muted-foreground mt-1">Answer 3 quick questions</p>
+            <Button className="mt-3 rounded-xl font-bold" onClick={() => setEditingPrefs(true)}>
+              Personalize
+            </Button>
+          </div>
+        )}
+      </div>
+
+      {editingPrefs && (
+        <PersonalizationOnboarding
+          initial={prefs}
+          onClose={() => setEditingPrefs(false)}
+          onDone={(p) => {
+            setPrefs(p);
+            setEditingPrefs(false);
+          }}
+        />
+      )}
+
 
       {/* For Today ★ — featured limited-time / seasonal quests */}
       <div>
