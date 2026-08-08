@@ -32,6 +32,7 @@ const App = () => {
       <Sonner />
       {showSplash && <Splash onDone={() => setShowSplash(false)} />}
       <BrowserRouter>
+        <PersonalizationGate ready={!showSplash} />
         <MobileLayout>
           <Routes>
             <Route path="/" element={<Index />} />
