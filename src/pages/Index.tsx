@@ -160,6 +160,25 @@ const Index = () => {
         </div>
       </div>
 
+      {/* For You filter entry button */}
+      <div className="px-5">
+        <button
+          onClick={() => setEditingPrefs(true)}
+          className="w-full flex items-center gap-3 rounded-2xl border border-primary/40 bg-card p-4 shadow-sm transition-transform active:scale-[0.98]"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <Sparkles size={20} />
+          </span>
+          <span className="flex-1 text-left">
+            <span className="block font-extrabold text-sm">For You</span>
+            <span className="block text-xs text-muted-foreground">
+              Set your mood, activity & region filters
+            </span>
+          </span>
+          <SlidersHorizontal size={16} className="text-primary" />
+        </button>
+      </div>
+
       {/* For You — personalized recommendations */}
       <div>
         <div className="flex items-center justify-between mb-3 px-5">
@@ -171,9 +190,10 @@ const Index = () => {
             onClick={() => setEditingPrefs(true)}
             className="flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-extrabold text-primary shadow-sm"
           >
-            <SlidersHorizontal size={12} /> My Preferences
+            <SlidersHorizontal size={12} /> Edit
           </button>
         </div>
+
 
         {prefs ? (
           <>
